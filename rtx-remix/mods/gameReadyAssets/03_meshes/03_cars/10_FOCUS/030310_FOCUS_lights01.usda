@@ -19,10 +19,13 @@ over "RootNode"
 
         over "mesh_D03EC6059C7CB16B"
         {
+            token visibility = "inherited"
+
             over "mesh" (
                 active = false
             )
             {
+                token visibility = "invisible"
             }
 
             def Xform "frontGr01" (
@@ -42,6 +45,8 @@ over "RootNode"
                     {
                         over "lights_FOCUS_frontGroup01"
                         {
+                            token visibility = "invisible"
+
                             over "FOCUS_frontGroup01_Geo_FOCUS_frontLight03_Reflector_normalCombined" (
                                 prepend apiSchemas = ["MaterialBindingAPI"]
                             )
@@ -122,28 +127,12 @@ over "RootNode"
                             }
                         }
                     }
-                }
-            }
 
-            def RectLight "lights_FOCUS_frontAdd01" (
-                prepend apiSchemas = ["ShapingAPI"]
-            )
-            {
-                float3[] extent = [(-50, -50, -0), (50, 50, 0)]
-                color3f inputs:color = (1, 0.6011896, 0)
-                float inputs:exposure = 6
-                float inputs:height = 0.05
-                float inputs:intensity = 1
-                float inputs:shaping:cone:angle = 180
-                float inputs:shaping:cone:softness
-                float inputs:shaping:focus
-                color3f inputs:shaping:focusTint
-                asset inputs:shaping:ies:file
-                float inputs:width = 0.15
-                double3 xformOp:rotateXYZ = (80, -8.526512829121202e-14, 86.5)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (1.9315628179133157, -0.2694440320684608, 0.4338225027392886)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                    over "AssetImporter"
+                    {
+                        token visibility = "invisible"
+                    }
+                }
             }
 
             def SphereLight "lights_FOCUS_frontMain01" (
@@ -159,10 +148,122 @@ over "RootNode"
                 float inputs:shaping:focus
                 color3f inputs:shaping:focusTint
                 asset inputs:shaping:ies:file
+                token visibility = "invisible"
                 double3 xformOp:rotateXYZ = (90, 0, 90)
                 double3 xformOp:scale = (1, 1, 1)
                 double3 xformOp:translate = (1.675327691636947, -0.5919693641784307, 0.49783994938467324)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+
+            def SphereLight "lights_FOCUS_frontMain01_03" (
+                prepend apiSchemas = ["ShapingAPI"]
+            )
+            {
+                float3[] extent = [(-50, -50, -50), (50, 50, 50)]
+                color3f inputs:color = (0.95, 0.5480224, 0.05671642)
+                float inputs:exposure = 8
+                float inputs:intensity = 1
+                float inputs:radius = 0.01
+                float inputs:shaping:cone:angle = 180
+                float inputs:shaping:cone:softness
+                float inputs:shaping:focus
+                color3f inputs:shaping:focusTint
+                asset inputs:shaping:ies:file
+                double3 xformOp:rotateXYZ = (90, 0, 90)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (1.9123960877713215, -0.29664, 0.4434901460281918)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+
+            def SphereLight "lights_FOCUS_frontMain01_01" (
+                prepend apiSchemas = ["ShapingAPI"]
+            )
+            {
+                float3[] extent = [(-50, -50, -50), (50, 50, 50)]
+                color3f inputs:color = (0.9791667, 0.7830593, 0.5663091)
+                float inputs:exposure = 11
+                float inputs:intensity = 1
+                float inputs:radius = 0.015
+                float inputs:shaping:cone:angle = 180
+                float inputs:shaping:cone:softness
+                float inputs:shaping:focus
+                color3f inputs:shaping:focusTint
+                asset inputs:shaping:ies:file
+                token visibility = "invisible"
+                double3 xformOp:rotateXYZ = (90, 0, 90)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (1.9838427094947146, -0.46437179289642794, 0.19181630909995429)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+
+            def OmniGraph "FOCUS_fogs01"
+            {
+                token evaluationMode = "Automatic"
+                token evaluator:type = "component"
+                token fabricCacheBacking = "Shared"
+                int2 fileFormatVersion = (1, 9)
+                token pipelineStage = "pipelineStageSimulation"
+
+                def OmniGraphNode "keyboard_input" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom token inputs:keyString = "1"
+                    token node:type = "lightspeed.trex.logic.KeyboardInput"
+                    int node:typeVersion = 1
+                    custom bool outputs:isPressed
+                    custom bool outputs:wasClicked
+                    custom bool outputs:wasJustPressed
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (205, 285)
+                }
+
+                def OmniGraphNode "light_override" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom float3 inputs:colorTint
+                    custom float inputs:coneAngleMultiplier
+                    custom float inputs:coneSoftnessOffset
+                    custom bool inputs:enabled
+                    delete bool inputs:enabled.connect = </RootNode/meshes/mesh_D03EC6059C7CB16B/FOCUS_fogs01/keyboard_input.outputs:wasClicked>
+                    prepend bool inputs:enabled.connect = [
+                        </RootNode/meshes/mesh_D03EC6059C7CB16B/FOCUS_fogs01/bool_not.outputs:result>,
+                        </RootNode/meshes/mesh_D03EC6059C7CB16B/FOCUS_fogs01/toggle.outputs:isOn>,
+                    ]
+                    custom float inputs:exposureOffset
+                    custom float inputs:focusOffset
+                    custom float inputs:intensityMultiplier
+                    custom float inputs:sizeMultiplier
+                    custom rel inputs:target = </RootNode/meshes/mesh_D03EC6059C7CB16B/lights_FOCUS_frontMain01_01> (
+                        customData = {
+                            dictionary omni = {
+                                dictionary graph = {
+                                    string relType = "target"
+                                }
+                            }
+                        }
+                    )
+                    custom float inputs:volumetricMultiplier
+                    token node:type = "lightspeed.trex.logic.LightOverride"
+                    int node:typeVersion = 1
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (457, 278)
+                }
+
+                def OmniGraphNode "toggle" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom bool inputs:defaultState
+                    custom bool inputs:triggerToggle
+                    prepend bool inputs:triggerToggle.connect = </RootNode/meshes/mesh_D03EC6059C7CB16B/FOCUS_fogs01/keyboard_input.outputs:wasClicked>
+                    token node:type = "lightspeed.trex.logic.Toggle"
+                    int node:typeVersion = 1
+                    custom bool outputs:isOn
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (253.45483, 477.45398)
+                }
             }
         }
 
@@ -195,16 +296,20 @@ over "RootNode"
 
         over "mesh_BDB1AB743097BC99"
         {
+            token visibility = "inherited"
+
             over "mesh" (
                 active = false
             )
             {
+                token visibility = "invisible"
             }
 
             def Xform "frontGr01_01" (
                 references = @./lights_FOCUS_frontGroup01.usd@
             )
             {
+                token visibility = "inherited"
                 double3 xformOp:rotateXYZ = (0, 0, 0)
                 double3 xformOp:scale = (1, 1, 1)
                 double3 xformOp:translate = (0, 0, 0)
@@ -299,6 +404,11 @@ over "RootNode"
                             }
                         }
                     }
+
+                    over "AssetImporter"
+                    {
+                        token visibility = "invisible"
+                    }
                 }
             }
 
@@ -315,31 +425,123 @@ over "RootNode"
                 float inputs:shaping:focus
                 color3f inputs:shaping:focusTint
                 asset inputs:shaping:ies:file
+                token visibility = "inherited"
                 double3 xformOp:rotateXYZ = (90, 0, 90)
                 double3 xformOp:scale = (1, 1, 1)
                 double3 xformOp:translate = (1.6753276916368756, 0.592, 0.4978399493846829)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
             }
 
-            def RectLight "lights_FOCUS_frontAdd01_01" (
+            def SphereLight "lights_FOCUS_frontMain01_02" (
                 prepend apiSchemas = ["ShapingAPI"]
             )
             {
-                float3[] extent = [(-50, -50, -0), (50, 50, 0)]
-                color3f inputs:color = (1, 0.6011896, 0)
-                float inputs:exposure = 6
-                float inputs:height = 0.05
+                float3[] extent = [(-50, -50, -50), (50, 50, 50)]
+                color3f inputs:color = (0.95, 0.5480224, 0.05671642)
+                float inputs:exposure = 8
                 float inputs:intensity = 1
+                float inputs:radius = 0.01
                 float inputs:shaping:cone:angle = 180
                 float inputs:shaping:cone:softness
                 float inputs:shaping:focus
                 color3f inputs:shaping:focusTint
                 asset inputs:shaping:ies:file
-                float inputs:width = 0.15
-                double3 xformOp:rotateXYZ = (100, -8.526512829121202e-14, 94.5)
+                token visibility = "inherited"
+                double3 xformOp:rotateXYZ = (90, 0, 90)
                 double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (1.9315628179133157, 0.29, 0.4338225027392886)
+                double3 xformOp:translate = (1.9123960877713215, 0.2966401262601206, 0.4434901460281918)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+
+            def SphereLight "lights_FOCUS_frontMain01_03" (
+                prepend apiSchemas = ["ShapingAPI"]
+            )
+            {
+                float3[] extent = [(-50, -50, -50), (50, 50, 50)]
+                color3f inputs:color = (0.9791667, 0.7830593, 0.5663091)
+                float inputs:exposure = 11
+                float inputs:intensity = 1
+                float inputs:radius = 0.015
+                float inputs:shaping:cone:angle = 180
+                float inputs:shaping:cone:softness
+                float inputs:shaping:focus
+                color3f inputs:shaping:focusTint
+                asset inputs:shaping:ies:file
+                token visibility = "inherited"
+                double3 xformOp:rotateXYZ = (90, 0, 90)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (1.9838427094947146, 0.46437, 0.19181630909995429)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+
+            def OmniGraph "FOCUS_fogs02"
+            {
+                token evaluationMode = "Automatic"
+                token evaluator:type = "component"
+                token fabricCacheBacking = "Shared"
+                int2 fileFormatVersion = (1, 9)
+                token pipelineStage = "pipelineStageSimulation"
+
+                def OmniGraphNode "light_override" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom float3 inputs:colorTint
+                    custom float inputs:coneAngleMultiplier
+                    custom float inputs:coneSoftnessOffset
+                    custom bool inputs:enabled
+                    delete bool inputs:enabled.connect = [
+                        </RootNode/meshes/mesh_BDB1AB743097BC99/FOCUS_fogs02/bool_not.outputs:result>,
+                        </RootNode/meshes/mesh_BDB1AB743097BC99/FOCUS_fogs02/keyboard_input.outputs:wasClicked>,
+                    ]
+                    prepend bool inputs:enabled.connect = </RootNode/meshes/mesh_BDB1AB743097BC99/FOCUS_fogs02/toggle.outputs:isOn>
+                    custom float inputs:exposureOffset
+                    custom float inputs:focusOffset
+                    custom float inputs:intensityMultiplier
+                    custom float inputs:sizeMultiplier
+                    custom rel inputs:target = </RootNode/meshes/mesh_BDB1AB743097BC99/lights_FOCUS_frontMain01_03> (
+                        customData = {
+                            dictionary omni = {
+                                dictionary graph = {
+                                    string relType = "target"
+                                }
+                            }
+                        }
+                    )
+                    custom float inputs:volumetricMultiplier
+                    token node:type = "lightspeed.trex.logic.LightOverride"
+                    int node:typeVersion = 1
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (410, 309)
+                }
+
+                def OmniGraphNode "keyboard_input" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom token inputs:keyString = "1"
+                    token node:type = "lightspeed.trex.logic.KeyboardInput"
+                    int node:typeVersion = 1
+                    custom bool outputs:isPressed
+                    custom bool outputs:wasClicked
+                    custom bool outputs:wasJustPressed
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (139, 268)
+                }
+
+                def OmniGraphNode "toggle" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom bool inputs:defaultState
+                    custom bool inputs:triggerToggle
+                    prepend bool inputs:triggerToggle.connect = </RootNode/meshes/mesh_BDB1AB743097BC99/FOCUS_fogs02/keyboard_input.outputs:wasClicked>
+                    token node:type = "lightspeed.trex.logic.Toggle"
+                    int node:typeVersion = 1
+                    custom bool outputs:isOn
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (177.23169, 451.12207)
+                }
             }
         }
 
@@ -363,6 +565,7 @@ over "RootNode"
                 over "XForms"
                 {
                     float3 xformOp:rotateXYZ = (90, 0, 0)
+                    float3 xformOp:scale = (1, 1, 1)
 
                     over "World"
                     {
@@ -377,7 +580,7 @@ over "RootNode"
                                 )
                             }
 
-                            over "FOCUS_rearGroup02_Geo_FOCUS_rearLight02_Reflector_normalCombined_noMirror" (
+                            over "FOCUS_rearLight02_Reflector_normalCombined_noMirror_FOCUS_rearGroup02_Geo" (
                                 prepend apiSchemas = ["MaterialBindingAPI"]
                             )
                             {
@@ -386,16 +589,7 @@ over "RootNode"
                                 )
                             }
 
-                            over "FOCUS_rearGroup02_Geo_FOCUS_rearLight02_Glass_colorless_noMirror" (
-                                prepend apiSchemas = ["MaterialBindingAPI"]
-                            )
-                            {
-                                rel material:binding = </Looks/Glass_Clear> (
-                                    bindMaterialAs = "weakerThanDescendants"
-                                )
-                            }
-
-                            over "FOCUS_rearLight02_Glass_red_noMirror_FOCUS_rearGroup02_Geo" (
+                            over "FOCUS_rearGroup02_Geo_FOCUS_rearLight02_Glass_Red_noMirror" (
                                 prepend apiSchemas = ["MaterialBindingAPI"]
                             )
                             {
@@ -405,6 +599,93 @@ over "RootNode"
                             }
                         }
                     }
+                }
+            }
+
+            def RectLight "RectLight" (
+                prepend apiSchemas = ["ShapingAPI"]
+            )
+            {
+                float3[] extent = [(-500, -500, -0), (500, 500, 0)]
+                color3f inputs:color = (0.97083336, 0.06882773, 0.06882773)
+                float inputs:exposure = 8
+                float inputs:height = 0.02
+                float inputs:intensity = 1
+                float inputs:shaping:cone:angle = 180
+                float inputs:shaping:cone:softness
+                float inputs:shaping:focus
+                color3f inputs:shaping:focusTint
+                asset inputs:shaping:ies:file
+                float inputs:width = 0.2
+                custom int omni:rtx:usdluxVersion = 2505
+                double3 xformOp:rotateXYZ = (-100.63119000915239, 1.1368683772161603e-13, 90.00000000000023)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (-1.6221391563346907, 1.554312234475219e-14, 1.1849767628049612)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+
+            def OmniGraph "FOCUS_braking03"
+            {
+                token evaluationMode = "Automatic"
+                token evaluator:type = "component"
+                token fabricCacheBacking = "Shared"
+                int2 fileFormatVersion = (1, 9)
+                token pipelineStage = "pipelineStageSimulation"
+
+                def OmniGraphNode "keyboard_input" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom token inputs:keyString = "W"
+                    token node:type = "lightspeed.trex.logic.KeyboardInput"
+                    int node:typeVersion = 1
+                    custom bool outputs:isPressed
+                    custom bool outputs:wasClicked
+                    custom bool outputs:wasJustPressed
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (101.67558, 356.36835)
+                }
+
+                def OmniGraphNode "light_override" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom float3 inputs:colorTint
+                    custom float inputs:coneAngleMultiplier
+                    custom float inputs:coneSoftnessOffset
+                    custom bool inputs:enabled
+                    prepend bool inputs:enabled.connect = </RootNode/meshes/mesh_4240A9271FA4A501/FOCUS_braking03/bool_not.outputs:result>
+                    custom float inputs:exposureOffset
+                    custom float inputs:focusOffset
+                    custom float inputs:intensityMultiplier
+                    custom float inputs:sizeMultiplier
+                    custom rel inputs:target = </RootNode/meshes/mesh_4240A9271FA4A501/RectLight> (
+                        customData = {
+                            dictionary omni = {
+                                dictionary graph = {
+                                    string relType = "target"
+                                }
+                            }
+                        }
+                    )
+                    custom float inputs:volumetricMultiplier
+                    token node:type = "lightspeed.trex.logic.LightOverride"
+                    int node:typeVersion = 1
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (518.0299, 402.1588)
+                }
+
+                def OmniGraphNode "bool_not" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom bool inputs:input
+                    prepend bool inputs:input.connect = </RootNode/meshes/mesh_4240A9271FA4A501/FOCUS_braking03/keyboard_input.outputs:isPressed>
+                    token node:type = "lightspeed.trex.logic.BoolNot"
+                    int node:typeVersion = 1
+                    custom bool outputs:result
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (249.22276, 521.7232)
                 }
             }
         }
@@ -438,6 +719,7 @@ over "RootNode"
                 over "XForms"
                 {
                     float3 xformOp:rotateXYZ = (90, 0, 0)
+                    float3 xformOp:scale = (1, 1, 1)
 
                     over "World"
                     {
@@ -461,7 +743,7 @@ over "RootNode"
                                 )
                             }
 
-                            over "FOCUS_rearGroup01_Geo_FOCUS_rearLight01_Glass_white" (
+                            over "FOCUS_rearLight01_Glass_white_FOCUS_rearGroup01_Geo" (
                                 prepend apiSchemas = ["MaterialBindingAPI"]
                             )
                             {
@@ -470,7 +752,7 @@ over "RootNode"
                                 )
                             }
 
-                            over "FOCUS_rearLight01_Reflector_normalCombined_FOCUS_rearGroup01_Geo" (
+                            over "FOCUS_rearGroup01_Geo_FOCUS_rearLight01_Reflector_normalCombined" (
                                 prepend apiSchemas = ["MaterialBindingAPI"]
                             )
                             {
@@ -488,9 +770,10 @@ over "RootNode"
             )
             {
                 float3[] extent = [(-50, -50, -50), (50, 50, 50)]
+                color3f inputs:color = (0.9791667, 0.21656756, 0.054804105)
                 float inputs:exposure = 10
                 float inputs:intensity = 1
-                float inputs:radius = 0.015
+                float inputs:radius = 0.02
                 float inputs:shaping:cone:angle = 180
                 float inputs:shaping:cone:softness
                 float inputs:shaping:focus
@@ -498,8 +781,108 @@ over "RootNode"
                 asset inputs:shaping:ies:file
                 double3 xformOp:rotateXYZ = (90, 0, 90)
                 double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (-1.5493210734328082, -0.5648808805666823, 1.0763455607283139)
+                double3 xformOp:translate = (-1.5833486192015744, -0.5648808805666854, 1.0763455607283194)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+
+            def OmniGraph "FOCUS_braking02"
+            {
+                token evaluationMode = "Automatic"
+                token evaluator:type = "component"
+                token fabricCacheBacking = "Shared"
+                int2 fileFormatVersion = (1, 9)
+                token pipelineStage = "pipelineStageSimulation"
+
+                def OmniGraphNode "constant_number" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom float inputs:value = 3
+                    token node:type = "lightspeed.trex.logic.ConstFloat"
+                    int node:typeVersion = 1
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (18, 451)
+                }
+
+                def OmniGraphNode "constant_number_01" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom float inputs:value = 1
+                    token node:type = "lightspeed.trex.logic.ConstFloat"
+                    int node:typeVersion = 1
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (24, 366)
+                }
+
+                def OmniGraphNode "keyboard_input" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom token inputs:keyString = "W"
+                    token node:type = "lightspeed.trex.logic.KeyboardInput"
+                    int node:typeVersion = 1
+                    custom bool outputs:isPressed
+                    custom bool outputs:wasClicked
+                    custom bool outputs:wasJustPressed
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (13, 206)
+                }
+
+                def OmniGraphNode "select" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom bool inputs:condition
+                    prepend bool inputs:condition.connect = </RootNode/meshes/mesh_922641874C8EA6CD/FOCUS_braking02/keyboard_input.outputs:isPressed>
+                    custom token inputs:inputA
+                    prepend token inputs:inputA.connect = </RootNode/meshes/mesh_922641874C8EA6CD/FOCUS_braking02/constant_number_01.inputs:value>
+                    custom token inputs:inputB (
+                        customData = {
+                            dictionary omni = {
+                                dictionary graph = {
+                                    float attrValue = 0
+                                    string resolvedType = "float"
+                                }
+                            }
+                        }
+                    )
+                    prepend token inputs:inputB.connect = </RootNode/meshes/mesh_922641874C8EA6CD/FOCUS_braking02/constant_number.inputs:value>
+                    token node:type = "lightspeed.trex.logic.Select"
+                    int node:typeVersion = 1
+                    custom token outputs:output
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (319, 446)
+                }
+
+                def OmniGraphNode "light_override" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom float3 inputs:colorTint
+                    custom float inputs:coneAngleMultiplier
+                    custom float inputs:coneSoftnessOffset
+                    custom bool inputs:enabled
+                    custom float inputs:exposureOffset
+                    custom float inputs:focusOffset
+                    custom float inputs:intensityMultiplier
+                    prepend float inputs:intensityMultiplier.connect = </RootNode/meshes/mesh_922641874C8EA6CD/FOCUS_braking02/select.outputs:output>
+                    custom float inputs:sizeMultiplier
+                    custom rel inputs:target = </RootNode/meshes/mesh_922641874C8EA6CD/lights_FOCUS_rear01> (
+                        customData = {
+                            dictionary omni = {
+                                dictionary graph = {
+                                    string relType = "target"
+                                }
+                            }
+                        }
+                    )
+                    custom float inputs:volumetricMultiplier
+                    token node:type = "lightspeed.trex.logic.LightOverride"
+                    int node:typeVersion = 1
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (530, 267)
+                }
             }
         }
 
@@ -556,7 +939,7 @@ over "RootNode"
                                 )
                             }
 
-                            over "FOCUS_rearGroup01_Geo_FOCUS_rearLight01_Glass_white" (
+                            over "FOCUS_rearLight01_Glass_white_FOCUS_rearGroup01_Geo" (
                                 prepend apiSchemas = ["MaterialBindingAPI"]
                             )
                             {
@@ -565,7 +948,7 @@ over "RootNode"
                                 )
                             }
 
-                            over "FOCUS_rearLight01_Reflector_normalCombined_FOCUS_rearGroup01_Geo" (
+                            over "FOCUS_rearGroup01_Geo_FOCUS_rearLight01_Reflector_normalCombined" (
                                 prepend apiSchemas = ["MaterialBindingAPI"]
                             )
                             {
@@ -583,9 +966,10 @@ over "RootNode"
             )
             {
                 float3[] extent = [(-50, -50, -50), (50, 50, 50)]
+                color3f inputs:color = (0.9791667, 0.21656756, 0.054804105)
                 float inputs:exposure = 10
                 float inputs:intensity = 1
-                float inputs:radius = 0.015
+                float inputs:radius = 0.02
                 float inputs:shaping:cone:angle = 180
                 float inputs:shaping:cone:softness
                 float inputs:shaping:focus
@@ -593,13 +977,160 @@ over "RootNode"
                 asset inputs:shaping:ies:file
                 double3 xformOp:rotateXYZ = (90, 0, 90)
                 double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (-1.5493210734328082, 0.565, 1.0763455607283139)
+                double3 xformOp:translate = (-1.5833486192015833, 0.5650000000000017, 1.0763455607283139)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+
+            def OmniGraph "FOCUS_breaking01"
+            {
+                token evaluationMode = "Automatic"
+                token evaluator:type = "component"
+                token fabricCacheBacking = "Shared"
+                int2 fileFormatVersion = (1, 9)
+                token pipelineStage = "pipelineStageSimulation"
+
+                def OmniGraphNode "keyboard_input" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom token inputs:keyString = "W"
+                    token node:type = "lightspeed.trex.logic.KeyboardInput"
+                    int node:typeVersion = 1
+                    custom bool outputs:isPressed
+                    custom bool outputs:wasClicked
+                    custom bool outputs:wasJustPressed
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (119, 232)
+                }
+
+                def OmniGraphNode "light_override" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom float3 inputs:colorTint
+                    custom float inputs:coneAngleMultiplier
+                    custom float inputs:coneSoftnessOffset
+                    custom bool inputs:enabled
+                    custom float inputs:exposureOffset
+                    custom float inputs:focusOffset
+                    custom float inputs:intensityMultiplier
+                    prepend float inputs:intensityMultiplier.connect = </RootNode/meshes/mesh_B1070D69697D7F57/FOCUS_breaking01/select.outputs:output>
+                    custom float inputs:sizeMultiplier
+                    custom rel inputs:target = </RootNode/meshes/mesh_B1070D69697D7F57/lights_FOCUS_rear01_01> (
+                        customData = {
+                            dictionary omni = {
+                                dictionary graph = {
+                                    string relType = "target"
+                                }
+                            }
+                        }
+                    )
+                    custom float inputs:volumetricMultiplier
+                    token node:type = "lightspeed.trex.logic.LightOverride"
+                    int node:typeVersion = 1
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (512, 272)
+                }
+
+                def OmniGraphNode "select" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom bool inputs:condition
+                    prepend bool inputs:condition.connect = </RootNode/meshes/mesh_B1070D69697D7F57/FOCUS_breaking01/keyboard_input.outputs:isPressed>
+                    custom token inputs:inputA
+                    prepend token inputs:inputA.connect = </RootNode/meshes/mesh_B1070D69697D7F57/FOCUS_breaking01/constant_number.inputs:value>
+                    custom token inputs:inputB (
+                        customData = {
+                            dictionary omni = {
+                                dictionary graph = {
+                                    float attrValue = 0
+                                    string resolvedType = "float"
+                                }
+                            }
+                        }
+                    )
+                    prepend token inputs:inputB.connect = </RootNode/meshes/mesh_B1070D69697D7F57/FOCUS_breaking01/constant_number_01.inputs:value>
+                    token node:type = "lightspeed.trex.logic.Select"
+                    int node:typeVersion = 1
+                    custom token outputs:output
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (270, 387)
+                }
+
+                def OmniGraphNode "constant_number" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom float inputs:value = 1
+                    token node:type = "lightspeed.trex.logic.ConstFloat"
+                    int node:typeVersion = 1
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (-32, 400)
+                }
+
+                def OmniGraphNode "constant_number_01" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom float inputs:value = 3
+                    token node:type = "lightspeed.trex.logic.ConstFloat"
+                    int node:typeVersion = 1
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (-34, 492)
+                }
             }
         }
 
         over "mesh_F3F1F6D0680EB7F6"
         {
+            over "mesh" (
+                active = false
+            )
+            {
+            }
+        }
+
+        over "mesh_9A28FAB351FB8EA0"
+        {
+            def Xform "frontRadiator01" (
+                references = @./FOCUS_misc01.usd@
+            )
+            {
+                double3 xformOp:rotateXYZ = (0, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+
+                over "XForms"
+                {
+                    float3 xformOp:rotateXYZ = (90, 0, 0)
+                    float3 xformOp:scale = (1, 1, 1)
+
+                    over "World"
+                    {
+                        over "Looks" (
+                            active = false
+                        )
+                        {
+                        }
+
+                        over "FOCUS_misc01"
+                        {
+                            over "FOCUS_misc01_hull_misc01_Geo" (
+                                active = false
+                            )
+                            {
+                                float3 xformOp:rotateXYZ = (0, 0, 0)
+                                float3 xformOp:scale = (1, 1, 1)
+                                double3 xformOp:translate = (0, 0, 0)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                            }
+                        }
+                    }
+                }
+            }
+
             over "mesh" (
                 active = false
             )

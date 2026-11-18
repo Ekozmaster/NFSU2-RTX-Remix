@@ -244,7 +244,7 @@ over "RootNode"
             )
             {
                 float3[] extent = [(-50, -50, -50), (50, 50, 50)]
-                color3f inputs:color = (1, 1, 1)
+                color3f inputs:color = (1, 0.24272388, 0.08208955)
                 float inputs:exposure = 8
                 float inputs:intensity = 1
                 float inputs:radius = 0.015
@@ -257,6 +257,106 @@ over "RootNode"
                 double3 xformOp:scale = (1, 1, 1)
                 double3 xformOp:translate = (-1.844454238001334, -0.65684749728341, 0.5121353587542467)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+
+            def OmniGraph "MIATA_braking01"
+            {
+                token evaluationMode = "Automatic"
+                token evaluator:type = "component"
+                token fabricCacheBacking = "Shared"
+                int2 fileFormatVersion = (1, 9)
+                token pipelineStage = "pipelineStageSimulation"
+
+                def OmniGraphNode "keyboard_input" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom token inputs:keyString = "W"
+                    token node:type = "lightspeed.trex.logic.KeyboardInput"
+                    int node:typeVersion = 1
+                    custom bool outputs:isPressed
+                    custom bool outputs:wasClicked
+                    custom bool outputs:wasJustPressed
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (89.80397, 319.90552)
+                }
+
+                def OmniGraphNode "light_override" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom float3 inputs:colorTint
+                    custom float inputs:coneAngleMultiplier
+                    custom float inputs:coneSoftnessOffset
+                    custom bool inputs:enabled
+                    custom float inputs:exposureOffset
+                    custom float inputs:focusOffset
+                    custom float inputs:intensityMultiplier
+                    prepend float inputs:intensityMultiplier.connect = </RootNode/meshes/mesh_5B713F481FCC02CA/MIATA_braking01/select.outputs:output>
+                    custom float inputs:sizeMultiplier
+                    custom rel inputs:target = </RootNode/meshes/mesh_5B713F481FCC02CA/lights_MIATA_rearGr01> (
+                        customData = {
+                            dictionary omni = {
+                                dictionary graph = {
+                                    string relType = "target"
+                                }
+                            }
+                        }
+                    )
+                    custom float inputs:volumetricMultiplier
+                    token node:type = "lightspeed.trex.logic.LightOverride"
+                    int node:typeVersion = 1
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (551.1011, 422.5102)
+                }
+
+                def OmniGraphNode "select" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom bool inputs:condition
+                    prepend bool inputs:condition.connect = </RootNode/meshes/mesh_5B713F481FCC02CA/MIATA_braking01/keyboard_input.outputs:isPressed>
+                    custom token inputs:inputA
+                    prepend token inputs:inputA.connect = </RootNode/meshes/mesh_5B713F481FCC02CA/MIATA_braking01/constant_number.inputs:value>
+                    custom token inputs:inputB (
+                        customData = {
+                            dictionary omni = {
+                                dictionary graph = {
+                                    float attrValue = 0
+                                    string resolvedType = "float"
+                                }
+                            }
+                        }
+                    )
+                    prepend token inputs:inputB.connect = </RootNode/meshes/mesh_5B713F481FCC02CA/MIATA_braking01/constant_number_01.inputs:value>
+                    token node:type = "lightspeed.trex.logic.Select"
+                    int node:typeVersion = 1
+                    custom token outputs:output
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (234.80725, 622.63165)
+                }
+
+                def OmniGraphNode "constant_number" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom float inputs:value = 1
+                    token node:type = "lightspeed.trex.logic.ConstFloat"
+                    int node:typeVersion = 1
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (-31.456087, 548.0101)
+                }
+
+                def OmniGraphNode "constant_number_01" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom float inputs:value = 3
+                    token node:type = "lightspeed.trex.logic.ConstFloat"
+                    int node:typeVersion = 1
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (-40.63849, 644.8242)
+                }
             }
         }
 
@@ -358,7 +458,7 @@ over "RootNode"
             )
             {
                 float3[] extent = [(-50, -50, -50), (50, 50, 50)]
-                color3f inputs:color = (1, 1, 1)
+                color3f inputs:color = (1, 0.24272388, 0.08208955)
                 float inputs:exposure = 8
                 float inputs:intensity = 1
                 float inputs:radius = 0.015
@@ -371,6 +471,106 @@ over "RootNode"
                 double3 xformOp:scale = (1, 1, 1)
                 double3 xformOp:translate = (-1.844454238001413, 0.67, 0.5121353587542748)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+
+            def OmniGraph "MIATA_braking02"
+            {
+                token evaluationMode = "Automatic"
+                token evaluator:type = "component"
+                token fabricCacheBacking = "Shared"
+                int2 fileFormatVersion = (1, 9)
+                token pipelineStage = "pipelineStageSimulation"
+
+                def OmniGraphNode "constant_number" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom float inputs:value = 3
+                    token node:type = "lightspeed.trex.logic.ConstFloat"
+                    int node:typeVersion = 1
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (-0.92901295, 687.9254)
+                }
+
+                def OmniGraphNode "constant_number_01" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom float inputs:value = 1
+                    token node:type = "lightspeed.trex.logic.ConstFloat"
+                    int node:typeVersion = 1
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (1.6149023, 599.7363)
+                }
+
+                def OmniGraphNode "keyboard_input" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom token inputs:keyString = "W"
+                    token node:type = "lightspeed.trex.logic.KeyboardInput"
+                    int node:typeVersion = 1
+                    custom bool outputs:isPressed
+                    custom bool outputs:wasClicked
+                    custom bool outputs:wasJustPressed
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (7.5506516, 440.31757)
+                }
+
+                def OmniGraphNode "select" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom bool inputs:condition
+                    prepend bool inputs:condition.connect = </RootNode/meshes/mesh_D903AE3F6419182E/MIATA_braking02/keyboard_input.outputs:isPressed>
+                    custom token inputs:inputA
+                    prepend token inputs:inputA.connect = </RootNode/meshes/mesh_D903AE3F6419182E/MIATA_braking02/constant_number_01.inputs:value>
+                    custom token inputs:inputB (
+                        customData = {
+                            dictionary omni = {
+                                dictionary graph = {
+                                    float attrValue = 0
+                                    string resolvedType = "float"
+                                }
+                            }
+                        }
+                    )
+                    prepend token inputs:inputB.connect = </RootNode/meshes/mesh_D903AE3F6419182E/MIATA_braking02/constant_number.inputs:value>
+                    token node:type = "lightspeed.trex.logic.Select"
+                    int node:typeVersion = 1
+                    custom token outputs:output
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (244.13498, 685.3816)
+                }
+
+                def OmniGraphNode "light_override" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom float3 inputs:colorTint
+                    custom float inputs:coneAngleMultiplier
+                    custom float inputs:coneSoftnessOffset
+                    custom bool inputs:enabled
+                    custom float inputs:exposureOffset
+                    custom float inputs:focusOffset
+                    custom float inputs:intensityMultiplier
+                    prepend float inputs:intensityMultiplier.connect = </RootNode/meshes/mesh_D903AE3F6419182E/MIATA_braking02/select.outputs:output>
+                    custom float inputs:sizeMultiplier
+                    custom rel inputs:target = </RootNode/meshes/mesh_D903AE3F6419182E/lights_MIATA_rearGr01_01> (
+                        customData = {
+                            dictionary omni = {
+                                dictionary graph = {
+                                    string relType = "target"
+                                }
+                            }
+                        }
+                    )
+                    custom float inputs:volumetricMultiplier
+                    token node:type = "lightspeed.trex.logic.LightOverride"
+                    int node:typeVersion = 1
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (557.8849, 639.59106)
+                }
             }
         }
 

@@ -7,7 +7,7 @@ over "RootNode"
 {
     over "meshes"
     {
-        over "mesh_465DEE2044D1409A"
+        over "mesh_BF8B1784973BA189"
         {
             over "mesh" (
                 active = false
@@ -15,8 +15,8 @@ over "RootNode"
             {
             }
 
-            def Xform "Xform" (
-                references = @../00_Shared/interiorSharedSet01.usd@
+            def Xform "interior01" (
+                references = @./FOCUS_misc01.usd@
             )
             {
                 double3 xformOp:rotateXYZ = (0, 0, 0)
@@ -27,36 +27,71 @@ over "RootNode"
                 over "XForms"
                 {
                     float3 xformOp:rotateXYZ = (90, 0, 0)
-                    float3 xformOp:scale = (1.5, 1, 1.2)
-                    double3 xformOp:translate = (0, 0, 0.05)
+                    float3 xformOp:scale = (1, 1, 1)
 
                     over "World"
                     {
-                        over "interiorSharedSet01"
+                        over "FOCUS_misc01"
                         {
-                            over "interiorSet01_Geo_interiorPart_mirror1" (
+                            over "hull_misc01_Geo_FOCUS_misc02" (
+                                active = false
+                            )
+                            {
+                            }
+
+                            over "FOCUS_misc01_hull_misc01_Geo" (
                                 prepend apiSchemas = ["MaterialBindingAPI"]
                             )
                             {
-                                rel material:binding = </Looks/Plastic_Black> (
+                                rel material:binding = </Looks/trafficShared_interior> (
                                     bindMaterialAs = "weakerThanDescendants"
                                 )
-                                float3 xformOp:rotateXYZ = (0, 0, 0)
-                                float3 xformOp:scale = (1, 1, 1)
-                                double3 xformOp:translate = (0, 0, 0)
-                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
                             }
+                        }
 
+                        over "Looks" (
+                            active = false
+                        )
+                        {
+                        }
+                    }
+                }
+            }
+
+            def Xform "interiorShared01" (
+                references = @../00_Shared/interiorSharedSet02.usd@
+            )
+            {
+                double3 xformOp:rotateXYZ = (0, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+
+                over "XForms"
+                {
+                    float3 xformOp:rotateXYZ = (90, 0, 0)
+                    float3 xformOp:scale = (1.1, 1.1, 1.1)
+
+                    over "World"
+                    {
+                        over "Looks" (
+                            active = false
+                        )
+                        {
+                        }
+
+                        over "interiorSharedSet02"
+                        {
                             over "interiorPart_central1_interiorSet01_Geo" (
                                 prepend apiSchemas = ["MaterialBindingAPI"]
                             )
                             {
-                                rel material:binding = </Looks/Plastic_Black> (
+                                rel material:binding = </Looks/trafficShared_interior> (
                                     bindMaterialAs = "weakerThanDescendants"
                                 )
                                 float3 xformOp:rotateXYZ = (0, 0, 0)
                                 float3 xformOp:scale = (1, 1, 1)
-                                double3 xformOp:translate = (0, -0.06072888633059136, 1.1237100864155477e-17)
+                                double3 xformOp:translate = (0.17137696950546316, -0.09504359137591378, 1.3647760362210184e-13)
                                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
                             }
 
@@ -64,27 +99,78 @@ over "RootNode"
                                 prepend apiSchemas = ["MaterialBindingAPI"]
                             )
                             {
-                                rel material:binding = </Looks/Plastic_Black> (
+                                rel material:binding = </Looks/trafficShared_interior> (
                                     bindMaterialAs = "weakerThanDescendants"
                                 )
+                                float3 xformOp:rotateXYZ = (0, 0, 0)
+                                float3 xformOp:scale = (1, 1, 1)
+                                double3 xformOp:translate = (0.18409089247664384, -0.09504359137591378, 1.3647760362210184e-13)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                            }
+
+                            over "interiorSet01_Geo_interiorPart_mirror1" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </Looks/trafficShared_interior> (
+                                    bindMaterialAs = "weakerThanDescendants"
+                                )
+                                float3 xformOp:rotateXYZ = (0, 0, 0)
+                                float3 xformOp:scale = (1, 1, 1)
+                                double3 xformOp:translate = (0.09197340280979543, -0.021460519456998967, 1.3646126489796848e-13)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
                             }
 
                             over "interiorSet01_Geo_interiorPart_wheel1" (
                                 prepend apiSchemas = ["MaterialBindingAPI"]
                             )
                             {
-                                rel material:binding = </Looks/Plastic_Black> (
+                                rel material:binding = </Looks/trafficShared_interior> (
                                     bindMaterialAs = "weakerThanDescendants"
                                 )
+                                float3 xformOp:rotateXYZ = (0, 0, 0)
+                                float3 xformOp:scale = (1, 1, 1)
+                                double3 xformOp:translate = (0.06763454922785904, -0.025391875895633458, 1.324249632869584e-13)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
                             }
 
                             over "interiorSet01_Geo_interiorPart_dash1" (
                                 prepend apiSchemas = ["MaterialBindingAPI"]
                             )
                             {
-                                rel material:binding = </Looks/Plastic_Black> (
+                                rel material:binding = </Looks/trafficShared_interior> (
                                     bindMaterialAs = "weakerThanDescendants"
                                 )
+                                float3 xformOp:rotateXYZ = (0, 0, 0)
+                                float3 xformOp:scale = (2, 1, 1.1)
+                                double3 xformOp:translate = (-0.21053226050698318, -0.02539187589563669, 1.3242496328695832e-13)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                            }
+
+                            over "Geo_polySurface579_interiorSet02" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </Looks/trafficShared_engineBay> (
+                                    bindMaterialAs = "weakerThanDescendants"
+                                )
+                                float3 xformOp:rotateXYZ = (0, 0, 0)
+                                float3 xformOp:scale = (1, 1, 1)
+                                double3 xformOp:translate = (1.6477231276408877, -0.17340214394403963, 3.850301054520709e-17)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                            }
+
+                            over "Geo_interiorSet02_polySurface578" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </Looks/trafficShared_engineBay> (
+                                    bindMaterialAs = "weakerThanDescendants"
+                                )
+                                float3 xformOp:rotateXYZ = (0, 0, 0)
+                                float3 xformOp:scale = (1, 1, 1)
+                                double3 xformOp:translate = (1.5395915708466026, -0.16842815970614286, 3.7398564180199305e-17)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
                             }
                         }
                     }

@@ -19,10 +19,13 @@ over "RootNode"
 
         over "mesh_5868731D39B9F6AC"
         {
+            token visibility = "inherited"
+
             def Xform "Xform" (
                 references = @./lights_N240SX_rearGroup01.usd@
             )
             {
+                token visibility = "inherited"
                 double3 xformOp:rotateXYZ = (0, 0, 0)
                 double3 xformOp:scale = (1, 1, 1)
                 double3 xformOp:translate = (0, 0, 0)
@@ -93,6 +96,7 @@ over "RootNode"
                 active = false
             )
             {
+                token visibility = "invisible"
             }
 
             def SphereLight "lights_240SX_rear01" (
@@ -100,6 +104,7 @@ over "RootNode"
             )
             {
                 float3[] extent = [(-50, -50, -50), (50, 50, 50)]
+                color3f inputs:color = (1, 0.3137255, 0.05490196)
                 float inputs:exposure = 10
                 float inputs:intensity = 1
                 float inputs:radius = 0.015
@@ -108,9 +113,148 @@ over "RootNode"
                 float inputs:shaping:focus
                 color3f inputs:shaping:focusTint
                 asset inputs:shaping:ies:file
+                token visibility = "inherited"
                 double3 xformOp:rotateXYZ = (0, 0, 0)
                 double3 xformOp:scale = (1, 1, 1)
                 double3 xformOp:translate = (-1.8034965599046622, -0.6055790688987681, 0.5634191072058026)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+
+            def OmniGraph "N240SX_braking02"
+            {
+                token evaluationMode = "Automatic"
+                token evaluator:type = "component"
+                token fabricCacheBacking = "Shared"
+                int2 fileFormatVersion = (1, 9)
+                token pipelineStage = "pipelineStageSimulation"
+
+                def OmniGraphNode "light_override" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom float3 inputs:colorTint
+                    custom float inputs:coneAngleMultiplier
+                    custom float inputs:coneSoftnessOffset
+                    custom bool inputs:enabled
+                    delete bool inputs:enabled.connect = </RootNode/meshes/mesh_5868731D39B9F6AC/N240SX_braking02/keyboard_input.outputs:isPressed>
+                    prepend bool inputs:enabled.connect = </RootNode/meshes/mesh_5868731D39B9F6AC/N240SX_braking02/bool_not.outputs:result>
+                    custom float inputs:exposureOffset
+                    custom float inputs:focusOffset
+                    custom float inputs:intensityMultiplier
+                    custom float inputs:sizeMultiplier
+                    custom rel inputs:target = </RootNode/meshes/mesh_5868731D39B9F6AC/lights_240SX_rear01_01> (
+                        customData = {
+                            dictionary omni = {
+                                dictionary graph = {
+                                    string relType = "target"
+                                }
+                            }
+                        }
+                    )
+                    custom float inputs:volumetricMultiplier
+                    token node:type = "lightspeed.trex.logic.LightOverride"
+                    int node:typeVersion = 1
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (616.4184, 61.926567)
+                }
+
+                def OmniGraphNode "keyboard_input" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom token inputs:keyString = "W"
+                    token node:type = "lightspeed.trex.logic.KeyboardInput"
+                    int node:typeVersion = 1
+                    custom bool outputs:isPressed
+                    custom bool outputs:wasClicked
+                    custom bool outputs:wasJustPressed
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (222.35916, 71.05101)
+                }
+
+                def OmniGraphNode "light_override_01" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom float3 inputs:colorTint
+                    custom float inputs:coneAngleMultiplier
+                    custom float inputs:coneSoftnessOffset
+                    custom bool inputs:enabled
+                    delete bool inputs:enabled.connect = </RootNode/meshes/mesh_5868731D39B9F6AC/N240SX_braking02/keyboard_input.outputs:isPressed>
+                    prepend bool inputs:enabled.connect = </RootNode/meshes/mesh_5868731D39B9F6AC/N240SX_braking02/bool_not.outputs:result>
+                    custom float inputs:exposureOffset
+                    custom float inputs:focusOffset
+                    custom float inputs:intensityMultiplier
+                    custom float inputs:sizeMultiplier
+                    custom rel inputs:target = </RootNode/meshes/mesh_5868731D39B9F6AC/lights_240SX_rear01_02> (
+                        customData = {
+                            dictionary omni = {
+                                dictionary graph = {
+                                    string relType = "target"
+                                }
+                            }
+                        }
+                    )
+                    custom float inputs:volumetricMultiplier
+                    token node:type = "lightspeed.trex.logic.LightOverride"
+                    int node:typeVersion = 1
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (616.93506, 336.43292)
+                }
+
+                def OmniGraphNode "bool_not" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom bool inputs:input = 0
+                    prepend bool inputs:input.connect = </RootNode/meshes/mesh_5868731D39B9F6AC/N240SX_braking02/keyboard_input.outputs:isPressed>
+                    token node:type = "lightspeed.trex.logic.BoolNot"
+                    int node:typeVersion = 1
+                    custom bool outputs:result
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (219.32442, 222.84137)
+                }
+            }
+
+            def SphereLight "lights_240SX_rear01_01" (
+                prepend apiSchemas = ["ShapingAPI"]
+            )
+            {
+                float3[] extent = [(-50, -50, -50), (50, 50, 50)]
+                color3f inputs:color = (1, 0.31557837, 0.05597015)
+                float inputs:exposure = 10
+                float inputs:intensity = 1
+                float inputs:radius = 0.015
+                float inputs:shaping:cone:angle = 180
+                float inputs:shaping:cone:softness
+                float inputs:shaping:focus
+                color3f inputs:shaping:focusTint
+                asset inputs:shaping:ies:file
+                token visibility = "invisible"
+                double3 xformOp:rotateXYZ = (0, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (-1.8579949855783333, -0.406, 0.5634191072058026)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+
+            def SphereLight "lights_240SX_rear01_02" (
+                prepend apiSchemas = ["ShapingAPI"]
+            )
+            {
+                float3[] extent = [(-50, -50, -50), (50, 50, 50)]
+                color3f inputs:color = (1, 0.3137255, 0.05490196)
+                float inputs:exposure = 10
+                float inputs:intensity = 1
+                float inputs:radius = 0.015
+                float inputs:shaping:cone:angle = 180
+                float inputs:shaping:cone:softness
+                float inputs:shaping:focus
+                color3f inputs:shaping:focusTint
+                asset inputs:shaping:ies:file
+                token visibility = "invisible"
+                double3 xformOp:rotateXYZ = (0, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (-1.8579949855783333, 0.406, 0.5634191072058026)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
             }
         }
@@ -192,6 +336,7 @@ over "RootNode"
             )
             {
                 float3[] extent = [(-50, -50, -50), (50, 50, 50)]
+                color3f inputs:color = (1, 0.3137255, 0.05490196)
                 float inputs:exposure = 10
                 float inputs:intensity = 1
                 float inputs:radius = 0.015
@@ -209,10 +354,13 @@ over "RootNode"
 
         over "mesh_97AEDFAF5F29B7DF"
         {
+            token visibility = "inherited"
+
             def Xform "Xform" (
                 references = @./lights_N240SX_rearGroup02.usd@
             )
             {
+                token visibility = "inherited"
                 double3 xformOp:rotateXYZ = (0, 0, 0)
                 double3 xformOp:scale = (1, 1, 1)
                 double3 xformOp:translate = (0, 0, 0)
@@ -264,12 +412,14 @@ over "RootNode"
                 active = false
             )
             {
+                token visibility = "invisible"
             }
 
             def Xform "Xform_01" (
                 references = @./lights_N240SX_rearGroup03.usd@
             )
             {
+                token visibility = "inherited"
                 double3 xformOp:rotateXYZ = (0, 0, 0)
                 double3 xformOp:scale = (1, 1, 1)
                 double3 xformOp:translate = (0, 0, 0)
@@ -331,27 +481,6 @@ over "RootNode"
                         }
                     }
                 }
-            }
-
-            def RectLight "lights_240SX_rearCentral02" (
-                prepend apiSchemas = ["ShapingAPI"]
-            )
-            {
-                float3[] extent = [(-50, -50, -0), (50, 50, 0)]
-                color3f inputs:color = (1, 0, 0)
-                float inputs:exposure = 8
-                float inputs:height = 0.005
-                float inputs:intensity = 1
-                float inputs:shaping:cone:angle = 180
-                float inputs:shaping:cone:softness
-                float inputs:shaping:focus
-                color3f inputs:shaping:focusTint
-                asset inputs:shaping:ies:file
-                float inputs:width = 0.2
-                double3 xformOp:rotateXYZ = (-65.12394305075321, -4.831690603168681e-13, 90.00000000000068)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (-1.9006455575722354, 3.9968028886505635e-14, 0.6934271292343465)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
             }
         }
 
@@ -545,6 +674,8 @@ over "RootNode"
 
         over "mesh_896D5DC4041D21D3"
         {
+            token visibility = "invisible"
+
             over "mesh" (
                 active = false
             )
@@ -593,6 +724,10 @@ over "RootNode"
                                 rel material:binding = </Looks/Plastic_Black> (
                                     bindMaterialAs = "weakerThanDescendants"
                                 )
+                                float3 xformOp:rotateXYZ = (0, 0, 0)
+                                float3 xformOp:scale = (1, 1, 1)
+                                double3 xformOp:translate = (0, 0, 0)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
                             }
                         }
                     }
@@ -691,7 +826,7 @@ over "RootNode"
                 references = @./lights_N240SX_frontGroup01.usd@
             )
             {
-                token visibility = "invisible"
+                token visibility = "inherited"
                 double3 xformOp:rotateXYZ = (0, 0, 0)
                 double3 xformOp:scale = (1, 1, 1)
                 double3 xformOp:translate = (0, 0, 0)
@@ -746,7 +881,7 @@ over "RootNode"
                 references = @./lights_N240SX_frontGroup02.usd@
             )
             {
-                token visibility = "invisible"
+                token visibility = "inherited"
                 double3 xformOp:rotateXYZ = (0, 0, 0)
                 double3 xformOp:scale = (1, 1, 1)
                 double3 xformOp:translate = (0, 0, 0)
@@ -796,7 +931,7 @@ over "RootNode"
                 references = @./lights_N240SX_frontGroup03.usd@
             )
             {
-                token visibility = "invisible"
+                token visibility = "inherited"
                 double3 xformOp:rotateXYZ = (0, 0, 0)
                 double3 xformOp:scale = (1, 1, 1)
                 double3 xformOp:translate = (0, 0, 0)
@@ -855,11 +990,188 @@ over "RootNode"
                 float inputs:shaping:focus
                 color3f inputs:shaping:focusTint
                 asset inputs:shaping:ies:file
-                token visibility = "invisible"
+                token visibility = "inherited"
                 double3 xformOp:rotateXYZ = (90, 0, 90)
                 double3 xformOp:scale = (1, 1, 1)
                 double3 xformOp:translate = (2.0591547544811726, -0.49661408446664224, 0.43879470291669354)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+
+            def SphereLight "lights_240SX_front01_01" (
+                prepend apiSchemas = ["ShapingAPI"]
+            )
+            {
+                float3[] extent = [(-50, -50, -50), (50, 50, 50)]
+                color3f inputs:color = (1, 0.6626866, 0.15671642)
+                float inputs:exposure = 10
+                float inputs:intensity = 1
+                float inputs:radius = 0.02
+                float inputs:shaping:cone:angle = 180
+                float inputs:shaping:cone:softness
+                float inputs:shaping:focus
+                color3f inputs:shaping:focusTint
+                asset inputs:shaping:ies:file
+                token visibility = "inherited"
+                double3 xformOp:rotateXYZ = (90, 0, 90)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (2.19, -0.527, 0.21599998698603812)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+
+            def SphereLight "lights_240SX_front01_02" (
+                prepend apiSchemas = ["ShapingAPI"]
+            )
+            {
+                float3[] extent = [(-50, -50, -50), (50, 50, 50)]
+                color3f inputs:color = (1, 0.6626866, 0.15671642)
+                float inputs:exposure = 10
+                float inputs:intensity = 1
+                float inputs:radius = 0.02
+                float inputs:shaping:cone:angle = 180
+                float inputs:shaping:cone:softness
+                float inputs:shaping:focus
+                color3f inputs:shaping:focusTint
+                asset inputs:shaping:ies:file
+                token visibility = "inherited"
+                double3 xformOp:rotateXYZ = (90, 0, 90)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (2.19, 0.527, 0.21599998698603812)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+
+            def SphereLight "lights_240SX_front01_03" (
+                prepend apiSchemas = ["ShapingAPI"]
+            )
+            {
+                float3[] extent = [(-50, -50, -50), (50, 50, 50)]
+                float inputs:exposure = 10
+                float inputs:intensity = 5
+                float inputs:radius = 0.015
+                float inputs:shaping:cone:angle = 180
+                float inputs:shaping:cone:softness
+                float inputs:shaping:focus
+                color3f inputs:shaping:focusTint
+                asset inputs:shaping:ies:file
+                token visibility = "inherited"
+                double3 xformOp:rotateXYZ = (90, 0, 90)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (2.1953250583103037, -0.535, 0.135)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+
+            def SphereLight "lights_240SX_front01_04" (
+                prepend apiSchemas = ["ShapingAPI"]
+            )
+            {
+                float3[] extent = [(-50, -50, -50), (50, 50, 50)]
+                float inputs:exposure = 10
+                float inputs:intensity = 5
+                float inputs:radius = 0.015
+                float inputs:shaping:cone:angle = 180
+                float inputs:shaping:cone:softness
+                float inputs:shaping:focus
+                color3f inputs:shaping:focusTint
+                asset inputs:shaping:ies:file
+                token visibility = "inherited"
+                double3 xformOp:rotateXYZ = (90, 0, 90)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (2.1953250583103037, 0.535, 0.135)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+
+            def OmniGraph "N240SX_fogs01"
+            {
+                token evaluationMode = "Automatic"
+                token evaluator:type = "component"
+                token fabricCacheBacking = "Shared"
+                int2 fileFormatVersion = (1, 9)
+                token pipelineStage = "pipelineStageSimulation"
+
+                def OmniGraphNode "light_override" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom float3 inputs:colorTint
+                    custom float inputs:coneAngleMultiplier
+                    custom float inputs:coneSoftnessOffset
+                    custom bool inputs:enabled
+                    prepend bool inputs:enabled.connect = </RootNode/meshes/mesh_6DB22263A55DD2EF/N240SX_fogs01/toggle.outputs:isOn>
+                    custom float inputs:exposureOffset
+                    custom float inputs:focusOffset
+                    custom float inputs:intensityMultiplier
+                    custom float inputs:sizeMultiplier
+                    custom rel inputs:target = </RootNode/meshes/mesh_6DB22263A55DD2EF/lights_240SX_front01_03> (
+                        customData = {
+                            dictionary omni = {
+                                dictionary graph = {
+                                    string relType = "target"
+                                }
+                            }
+                        }
+                    )
+                    custom float inputs:volumetricMultiplier
+                    token node:type = "lightspeed.trex.logic.LightOverride"
+                    int node:typeVersion = 1
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (539.48755, 219.41325)
+                }
+
+                def OmniGraphNode "keyboard_input" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom token inputs:keyString = "1"
+                    token node:type = "lightspeed.trex.logic.KeyboardInput"
+                    int node:typeVersion = 1
+                    custom bool outputs:isPressed
+                    custom bool outputs:wasClicked
+                    custom bool outputs:wasJustPressed
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (101.53249, 162.47913)
+                }
+
+                def OmniGraphNode "toggle" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom bool inputs:defaultState
+                    custom bool inputs:triggerToggle
+                    prepend bool inputs:triggerToggle.connect = </RootNode/meshes/mesh_6DB22263A55DD2EF/N240SX_fogs01/keyboard_input.outputs:wasClicked>
+                    token node:type = "lightspeed.trex.logic.Toggle"
+                    int node:typeVersion = 1
+                    custom bool outputs:isOn
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (97.15288, 314.88742)
+                }
+
+                def OmniGraphNode "light_override_01" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom float3 inputs:colorTint
+                    custom float inputs:coneAngleMultiplier
+                    custom float inputs:coneSoftnessOffset
+                    custom bool inputs:enabled
+                    prepend bool inputs:enabled.connect = </RootNode/meshes/mesh_6DB22263A55DD2EF/N240SX_fogs01/toggle.outputs:isOn>
+                    custom float inputs:exposureOffset
+                    custom float inputs:focusOffset
+                    custom float inputs:intensityMultiplier
+                    custom float inputs:sizeMultiplier
+                    custom rel inputs:target = </RootNode/meshes/mesh_6DB22263A55DD2EF/lights_240SX_front01_04> (
+                        customData = {
+                            dictionary omni = {
+                                dictionary graph = {
+                                    string relType = "target"
+                                }
+                            }
+                        }
+                    )
+                    custom float inputs:volumetricMultiplier
+                    token node:type = "lightspeed.trex.logic.LightOverride"
+                    int node:typeVersion = 1
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (539.1956, 502.91614)
+                }
             }
         }
 
@@ -1059,6 +1371,162 @@ over "RootNode"
                 active = false
             )
             {
+            }
+        }
+
+        over "mesh_0EC67234952729E1"
+        {
+            over "mesh" (
+                active = false
+            )
+            {
+            }
+        }
+
+        over "mesh_59CEC54C966480C1"
+        {
+            def OmniGraph "N240SX_braking01"
+            {
+                token evaluationMode = "Automatic"
+                token evaluator:type = "component"
+                token fabricCacheBacking = "Shared"
+                int2 fileFormatVersion = (1, 9)
+                token pipelineStage = "pipelineStageSimulation"
+
+                def OmniGraphNode "keyboard_input" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom token inputs:keyString = "W"
+                    token node:type = "lightspeed.trex.logic.KeyboardInput"
+                    int node:typeVersion = 1
+                    custom bool outputs:isPressed
+                    custom bool outputs:wasClicked
+                    custom bool outputs:wasJustPressed
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (213, 73.3802)
+                }
+
+                def OmniGraphNode "light_override" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom float3 inputs:colorTint
+                    custom float inputs:coneAngleMultiplier
+                    custom float inputs:coneSoftnessOffset
+                    custom bool inputs:enabled
+                    delete bool inputs:enabled.connect = [
+                        </RootNode/meshes/mesh_59CEC54C966480C1/N240SX_braking01/toggle.outputs:isOn>,
+                        </RootNode/meshes/mesh_59CEC54C966480C1/N240SX_braking01/keyboard_input.outputs:isPressed>,
+                    ]
+                    prepend bool inputs:enabled.connect = </RootNode/meshes/mesh_59CEC54C966480C1/N240SX_braking01/bool_not.outputs:result>
+                    custom float inputs:exposureOffset
+                    custom float inputs:focusOffset
+                    custom float inputs:intensityMultiplier
+                    custom float inputs:sizeMultiplier
+                    custom rel inputs:target = </RootNode/meshes/mesh_59CEC54C966480C1/SphereLight> (
+                        customData = {
+                            dictionary omni = {
+                                dictionary graph = {
+                                    string relType = "target"
+                                }
+                            }
+                        }
+                    )
+                    custom float inputs:volumetricMultiplier
+                    token node:type = "lightspeed.trex.logic.LightOverride"
+                    int node:typeVersion = 1
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (564.6986, 65.25314)
+                }
+
+                def OmniGraphNode "light_override_01" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom float3 inputs:colorTint
+                    custom float inputs:coneAngleMultiplier
+                    custom float inputs:coneSoftnessOffset
+                    custom bool inputs:enabled
+                    delete bool inputs:enabled.connect = [
+                        </RootNode/meshes/mesh_59CEC54C966480C1/N240SX_braking01/toggle.outputs:isOn>,
+                        </RootNode/meshes/mesh_59CEC54C966480C1/N240SX_braking01/keyboard_input.outputs:isPressed>,
+                    ]
+                    prepend bool inputs:enabled.connect = </RootNode/meshes/mesh_59CEC54C966480C1/N240SX_braking01/bool_not.outputs:result>
+                    custom float inputs:exposureOffset
+                    custom float inputs:focusOffset
+                    custom float inputs:intensityMultiplier
+                    custom float inputs:sizeMultiplier
+                    custom rel inputs:target = </RootNode/meshes/mesh_59CEC54C966480C1/SphereLight_01> (
+                        customData = {
+                            dictionary omni = {
+                                dictionary graph = {
+                                    string relType = "target"
+                                }
+                            }
+                        }
+                    )
+                    custom float inputs:volumetricMultiplier
+                    token node:type = "lightspeed.trex.logic.LightOverride"
+                    int node:typeVersion = 1
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (560.78424, 340.6399)
+                }
+
+                def OmniGraphNode "bool_not" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom bool inputs:input
+                    prepend bool inputs:input.connect = </RootNode/meshes/mesh_59CEC54C966480C1/N240SX_braking01/keyboard_input.outputs:isPressed>
+                    token node:type = "lightspeed.trex.logic.BoolNot"
+                    int node:typeVersion = 1
+                    custom bool outputs:result
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (211.68094, 238.68323)
+                }
+            }
+
+            def SphereLight "SphereLight" (
+                prepend apiSchemas = ["ShapingAPI"]
+            )
+            {
+                float3[] extent = [(-500, -500, -500), (500, 500, 500)]
+                color3f inputs:color = (1, 0.3137255, 0.05490196)
+                float inputs:exposure = 5
+                float inputs:intensity = 100
+                float inputs:radius = 0.007
+                float inputs:shaping:cone:angle = 180
+                float inputs:shaping:cone:softness
+                float inputs:shaping:focus
+                color3f inputs:shaping:focusTint
+                asset inputs:shaping:ies:file
+                custom int omni:rtx:usdluxVersion = 2505
+                double3 xformOp:rotateXYZ = (90, 0, 90)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (-1.865, 0.05, 0.6918968801722107)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+
+            def SphereLight "SphereLight_01" (
+                prepend apiSchemas = ["ShapingAPI"]
+            )
+            {
+                float3[] extent = [(-500, -500, -500), (500, 500, 500)]
+                color3f inputs:color = (1, 0.3137255, 0.05490196)
+                float inputs:exposure = 5
+                float inputs:intensity = 100
+                float inputs:radius = 0.007
+                float inputs:shaping:cone:angle = 180
+                float inputs:shaping:cone:softness
+                float inputs:shaping:focus
+                color3f inputs:shaping:focusTint
+                asset inputs:shaping:ies:file
+                custom int omni:rtx:usdluxVersion = 2505
+                double3 xformOp:rotateXYZ = (90, 0, 90)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (-1.865, -0.053, 0.6918968801722107)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
             }
         }
     }

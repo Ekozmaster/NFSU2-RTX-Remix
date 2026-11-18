@@ -3,3 +3,123 @@
     upAxis = "Z"
 )
 
+over "RootNode"
+{
+    over "meshes"
+    {
+        over "mesh_35C094C4C80D6B7F" (
+            prepend references = @../00_Shared/interiorSharedSet02.usd@
+        )
+        {
+            over "XForms"
+            {
+                float3 xformOp:rotateXYZ = (90, 0, 0)
+                float3 xformOp:scale = (1, 1, 1)
+
+                over "World"
+                {
+                    over "interiorSharedSet02"
+                    {
+                        over "Geo_polySurface579_interiorSet02" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </Looks/trafficShared_engineBay> (
+                                bindMaterialAs = "weakerThanDescendants"
+                            )
+                            float3 xformOp:rotateXYZ = (0, 0, 0)
+                            float3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (1.9681025510675667, -0.011573228265343615, 2.5697728978851564e-18)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                        }
+
+                        over "Geo_interiorSet02_polySurface578" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </Looks/trafficShared_engineBay> (
+                                bindMaterialAs = "weakerThanDescendants"
+                            )
+                            float3 xformOp:rotateXYZ = (0, 0, 0)
+                            float3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (1.8886757080895573, 0.005193122797090482, -1.153104899807675e-18)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                        }
+
+                        over "interiorPart_central1_interiorSet01_Geo" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </Looks/trafficShared_interior> (
+                                bindMaterialAs = "weakerThanDescendants"
+                            )
+                            float3 xformOp:rotateXYZ = (0, 0, 0)
+                            float3 xformOp:scale = (1.2, 1.2, 1.2)
+                            double3 xformOp:translate = (0.36615150933542645, -0.0859967413209204, 1.909511245144424e-17)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                        }
+
+                        over "interiorSet01_Geo_interiorPart_seat1" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </Looks/trafficShared_interior> (
+                                bindMaterialAs = "weakerThanDescendants"
+                            )
+                            float3 xformOp:rotateXYZ = (0, 0, 0)
+                            float3 xformOp:scale = (1.2, 1.2, 1.2)
+                            double3 xformOp:translate = (0.36615150933542645, -0.0859967413209204, 1.909511245144424e-17)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                        }
+
+                        over "interiorSet01_Geo_interiorPart_mirror1" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </Looks/trafficShared_interior> (
+                                bindMaterialAs = "weakerThanDescendants"
+                            )
+                            float3 xformOp:rotateXYZ = (0, 0, 0)
+                            float3 xformOp:scale = (1.2, 1.2, 1.2)
+                            double3 xformOp:translate = (0.2477475482464571, -0.11281938595800454, 1.2459548811784678e-14)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                        }
+
+                        over "interiorSet01_Geo_interiorPart_wheel1" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </Looks/trafficShared_interior> (
+                                bindMaterialAs = "weakerThanDescendants"
+                            )
+                            float3 xformOp:rotateXYZ = (0, 0, 0)
+                            float3 xformOp:scale = (1.2, 1.2, 1.2)
+                            double3 xformOp:translate = (0.22354287765572145, 0.060310455033520734, -1.3391611160766376e-17)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                        }
+
+                        over "interiorSet01_Geo_interiorPart_dash1" (
+                            prepend apiSchemas = ["MaterialBindingAPI"]
+                        )
+                        {
+                            rel material:binding = </Looks/trafficShared_interior> (
+                                bindMaterialAs = "weakerThanDescendants"
+                            )
+                            float3 xformOp:rotateXYZ = (0, 0, 0)
+                            float3 xformOp:scale = (1.2, 1.2, 1.2)
+                            double3 xformOp:translate = (0.22354287765572145, 0.060310455033520734, -1.3391611160766376e-17)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                        }
+                    }
+                }
+            }
+
+            over "mesh" (
+                active = false
+            )
+            {
+            }
+        }
+    }
+}
+

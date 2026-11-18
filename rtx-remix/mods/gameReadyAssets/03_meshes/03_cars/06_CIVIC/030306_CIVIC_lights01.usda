@@ -37,6 +37,7 @@ over "RootNode"
                 over "XForms"
                 {
                     float3 xformOp:rotateXYZ = (90, 0, 0)
+                    float3 xformOp:scale = (1, 1, 1)
 
                     over "World"
                     {
@@ -303,6 +304,7 @@ over "RootNode"
             )
             {
                 float3[] extent = [(-50, -50, -50), (50, 50, 50)]
+                color3f inputs:color = (0.98333335, 0.19116294, 0.05136816)
                 float inputs:exposure = 10
                 float inputs:intensity = 1
                 float inputs:radius = 0.017
@@ -313,7 +315,7 @@ over "RootNode"
                 asset inputs:shaping:ies:file
                 double3 xformOp:rotateXYZ = (90, 0, 90)
                 double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (-1.9330189098382826, -0.6481082262437949, 0.6123971673024391)
+                double3 xformOp:translate = (-1.94, -0.6481082262437949, 0.6123971673024391)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
             }
         }
@@ -388,6 +390,7 @@ over "RootNode"
             )
             {
                 float3[] extent = [(-50, -50, -50), (50, 50, 50)]
+                color3f inputs:color = (0.98333335, 0.18712687, 0.073383085)
                 float inputs:exposure = 8
                 float inputs:intensity = 1
                 float inputs:radius = 0.018
@@ -398,28 +401,108 @@ over "RootNode"
                 asset inputs:shaping:ies:file
                 double3 xformOp:rotateXYZ = (90, 0, 90)
                 double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (-2.0536026287306086, -0.42221825656499057, 0.6063946813071692)
+                double3 xformOp:translate = (-2.067, -0.42221825656499057, 0.6063946813071692)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
             }
 
-            def RectLight "lights_CIVIC_rearInside_add01" (
-                prepend apiSchemas = ["ShapingAPI"]
-            )
+            def OmniGraph "CIVIC_braking01"
             {
-                float3[] extent = [(-50, -50, -0), (50, 50, 0)]
-                float inputs:exposure = 5
-                float inputs:height = 0.07
-                float inputs:intensity = 1
-                float inputs:shaping:cone:angle = 180
-                float inputs:shaping:cone:softness
-                float inputs:shaping:focus
-                color3f inputs:shaping:focusTint
-                asset inputs:shaping:ies:file
-                float inputs:width = 0.05
-                double3 xformOp:rotateXYZ = (270, -8.526512829121202e-14, 90.00000000000006)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (-2.0934682425606512, -0.5061169188100854, 0.6104115797488927)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                token evaluationMode = "Automatic"
+                token evaluator:type = "component"
+                token fabricCacheBacking = "Shared"
+                int2 fileFormatVersion = (1, 9)
+                token pipelineStage = "pipelineStageSimulation"
+
+                def OmniGraphNode "light_override" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom float3 inputs:colorTint
+                    custom float inputs:coneAngleMultiplier
+                    custom float inputs:coneSoftnessOffset
+                    custom bool inputs:enabled
+                    custom float inputs:exposureOffset
+                    custom float inputs:focusOffset
+                    custom float inputs:intensityMultiplier
+                    prepend float inputs:intensityMultiplier.connect = </RootNode/meshes/mesh_9B6D196D5CC0E294/CIVIC_braking01/select.outputs:output>
+                    custom float inputs:sizeMultiplier
+                    custom rel inputs:target = </RootNode/meshes/mesh_9B6D196D5CC0E294/lights_CIVIC_rearInside_main01> (
+                        customData = {
+                            dictionary omni = {
+                                dictionary graph = {
+                                    string relType = "target"
+                                }
+                            }
+                        }
+                    )
+                    custom float inputs:volumetricMultiplier
+                    token node:type = "lightspeed.trex.logic.LightOverride"
+                    int node:typeVersion = 1
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (593, 384)
+                }
+
+                def OmniGraphNode "select" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom bool inputs:condition
+                    prepend bool inputs:condition.connect = </RootNode/meshes/mesh_9B6D196D5CC0E294/CIVIC_braking01/keyboard_input.outputs:isPressed>
+                    custom token inputs:inputA
+                    prepend token inputs:inputA.connect = </RootNode/meshes/mesh_9B6D196D5CC0E294/CIVIC_braking01/constant_number.inputs:value>
+                    custom token inputs:inputB (
+                        customData = {
+                            dictionary omni = {
+                                dictionary graph = {
+                                    float attrValue = 0
+                                    string resolvedType = "float"
+                                }
+                            }
+                        }
+                    )
+                    prepend token inputs:inputB.connect = </RootNode/meshes/mesh_9B6D196D5CC0E294/CIVIC_braking01/constant_number_01.inputs:value>
+                    token node:type = "lightspeed.trex.logic.Select"
+                    int node:typeVersion = 1
+                    custom token outputs:output
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (344, 513)
+                }
+
+                def OmniGraphNode "keyboard_input" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom token inputs:keyString = "W"
+                    token node:type = "lightspeed.trex.logic.KeyboardInput"
+                    int node:typeVersion = 1
+                    custom bool outputs:isPressed
+                    custom bool outputs:wasClicked
+                    custom bool outputs:wasJustPressed
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (175, 311)
+                }
+
+                def OmniGraphNode "constant_number" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom float inputs:value = 1
+                    token node:type = "lightspeed.trex.logic.ConstFloat"
+                    int node:typeVersion = 1
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (148, 549)
+                }
+
+                def OmniGraphNode "constant_number_01" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom float inputs:value = 3
+                    token node:type = "lightspeed.trex.logic.ConstFloat"
+                    int node:typeVersion = 1
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (136, 648)
+                }
             }
         }
 
@@ -530,6 +613,7 @@ over "RootNode"
             )
             {
                 float3[] extent = [(-50, -50, -50), (50, 50, 50)]
+                color3f inputs:color = (0.98333335, 0.18712687, 0.073383085)
                 float inputs:exposure = 8
                 float inputs:intensity = 1
                 float inputs:radius = 0.018
@@ -540,28 +624,108 @@ over "RootNode"
                 asset inputs:shaping:ies:file
                 double3 xformOp:rotateXYZ = (90, 0, 90)
                 double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (-2.0536026287306086, 0.42, 0.6063946813071692)
+                double3 xformOp:translate = (-2.067, 0.42, 0.6063946813071692)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
             }
 
-            def RectLight "lights_CIVIC_rearInside_add01_01" (
-                prepend apiSchemas = ["ShapingAPI"]
-            )
+            def OmniGraph "CIVIC_braking02"
             {
-                float3[] extent = [(-50, -50, -0), (50, 50, 0)]
-                float inputs:exposure = 5
-                float inputs:height = 0.07
-                float inputs:intensity = 1
-                float inputs:shaping:cone:angle = 180
-                float inputs:shaping:cone:softness
-                float inputs:shaping:focus
-                color3f inputs:shaping:focusTint
-                asset inputs:shaping:ies:file
-                float inputs:width = 0.05
-                double3 xformOp:rotateXYZ = (270, -8.526512829121202e-14, 90.00000000000006)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (-2.0934682425606512, 0.51, 0.6104115797488927)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+                token evaluationMode = "Automatic"
+                token evaluator:type = "component"
+                token fabricCacheBacking = "Shared"
+                int2 fileFormatVersion = (1, 9)
+                token pipelineStage = "pipelineStageSimulation"
+
+                def OmniGraphNode "constant_number" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom float inputs:value = 1
+                    token node:type = "lightspeed.trex.logic.ConstFloat"
+                    int node:typeVersion = 1
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (113, 550)
+                }
+
+                def OmniGraphNode "constant_number_01" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom float inputs:value = 3
+                    token node:type = "lightspeed.trex.logic.ConstFloat"
+                    int node:typeVersion = 1
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (114, 644)
+                }
+
+                def OmniGraphNode "light_override" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom float3 inputs:colorTint
+                    custom float inputs:coneAngleMultiplier
+                    custom float inputs:coneSoftnessOffset
+                    custom bool inputs:enabled
+                    custom float inputs:exposureOffset
+                    custom float inputs:focusOffset
+                    custom float inputs:intensityMultiplier
+                    prepend float inputs:intensityMultiplier.connect = </RootNode/meshes/mesh_3E6ECB0CD1BD31A6/CIVIC_braking02/select.outputs:output>
+                    custom float inputs:sizeMultiplier
+                    custom rel inputs:target = </RootNode/meshes/mesh_3E6ECB0CD1BD31A6/lights_CIVIC_rearInside_main01_01> (
+                        customData = {
+                            dictionary omni = {
+                                dictionary graph = {
+                                    string relType = "target"
+                                }
+                            }
+                        }
+                    )
+                    custom float inputs:volumetricMultiplier
+                    token node:type = "lightspeed.trex.logic.LightOverride"
+                    int node:typeVersion = 1
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (489, 551)
+                }
+
+                def OmniGraphNode "keyboard_input" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom token inputs:keyString = "W"
+                    token node:type = "lightspeed.trex.logic.KeyboardInput"
+                    int node:typeVersion = 1
+                    custom bool outputs:isPressed
+                    custom bool outputs:wasClicked
+                    custom bool outputs:wasJustPressed
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (133, 321)
+                }
+
+                def OmniGraphNode "select" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom bool inputs:condition
+                    prepend bool inputs:condition.connect = </RootNode/meshes/mesh_3E6ECB0CD1BD31A6/CIVIC_braking02/keyboard_input.outputs:isPressed>
+                    custom token inputs:inputA
+                    prepend token inputs:inputA.connect = </RootNode/meshes/mesh_3E6ECB0CD1BD31A6/CIVIC_braking02/constant_number.inputs:value>
+                    custom token inputs:inputB (
+                        customData = {
+                            dictionary omni = {
+                                dictionary graph = {
+                                    float attrValue = 0
+                                    string resolvedType = "float"
+                                }
+                            }
+                        }
+                    )
+                    prepend token inputs:inputB.connect = </RootNode/meshes/mesh_3E6ECB0CD1BD31A6/CIVIC_braking02/constant_number_01.inputs:value>
+                    token node:type = "lightspeed.trex.logic.Select"
+                    int node:typeVersion = 1
+                    custom token outputs:output
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (431, 357)
+                }
             }
         }
 
@@ -636,6 +800,7 @@ over "RootNode"
             )
             {
                 float3[] extent = [(-50, -50, -50), (50, 50, 50)]
+                color3f inputs:color = (0.98333335, 0.19116294, 0.05136816)
                 float inputs:exposure = 10
                 float inputs:intensity = 1
                 float inputs:radius = 0.017
@@ -646,7 +811,7 @@ over "RootNode"
                 asset inputs:shaping:ies:file
                 double3 xformOp:rotateXYZ = (90, 0, 90)
                 double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (-1.9330189098382826, 0.65, 0.6123971673024391)
+                double3 xformOp:translate = (-1.94, 0.65, 0.6123971673024391)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
             }
         }
@@ -704,6 +869,93 @@ over "RootNode"
                             }
                         }
                     }
+                }
+            }
+
+            def RectLight "RectLight" (
+                prepend apiSchemas = ["ShapingAPI"]
+            )
+            {
+                float3[] extent = [(-500, -500, -0), (500, 500, 0)]
+                color3f inputs:color = (0.97083336, 0.18185012, 0.09418532)
+                float inputs:exposure = 8
+                float inputs:height = 0.01
+                float inputs:intensity = 1
+                float inputs:shaping:cone:angle = 180
+                float inputs:shaping:cone:softness
+                float inputs:shaping:focus
+                color3f inputs:shaping:focusTint
+                asset inputs:shaping:ies:file
+                float inputs:width = 0.38
+                custom int omni:rtx:usdluxVersion = 2505
+                double3 xformOp:rotateXYZ = (255.3859784352897, -8.526512829121202e-13, 90.00000000000023)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (-0.10103352070064453, 3.3217872896784684e-13, 0.14616184124965437)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+
+            def OmniGraph "CIVIC_braking03"
+            {
+                token evaluationMode = "Automatic"
+                token evaluator:type = "component"
+                token fabricCacheBacking = "Shared"
+                int2 fileFormatVersion = (1, 9)
+                token pipelineStage = "pipelineStageSimulation"
+
+                def OmniGraphNode "light_override" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom float3 inputs:colorTint
+                    custom float inputs:coneAngleMultiplier
+                    custom float inputs:coneSoftnessOffset
+                    custom bool inputs:enabled
+                    prepend bool inputs:enabled.connect = </RootNode/meshes/mesh_97AC514DA423A9E6/CIVIC_braking03/bool_not.outputs:result>
+                    custom float inputs:exposureOffset
+                    custom float inputs:focusOffset
+                    custom float inputs:intensityMultiplier
+                    custom float inputs:sizeMultiplier
+                    custom rel inputs:target = </RootNode/meshes/mesh_97AC514DA423A9E6/RectLight> (
+                        customData = {
+                            dictionary omni = {
+                                dictionary graph = {
+                                    string relType = "target"
+                                }
+                            }
+                        }
+                    )
+                    custom float inputs:volumetricMultiplier
+                    token node:type = "lightspeed.trex.logic.LightOverride"
+                    int node:typeVersion = 1
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (538, 474)
+                }
+
+                def OmniGraphNode "keyboard_input" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom token inputs:keyString = "W"
+                    token node:type = "lightspeed.trex.logic.KeyboardInput"
+                    int node:typeVersion = 1
+                    custom bool outputs:isPressed
+                    custom bool outputs:wasClicked
+                    custom bool outputs:wasJustPressed
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (230, 295)
+                }
+
+                def OmniGraphNode "bool_not" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom bool inputs:input
+                    prepend bool inputs:input.connect = </RootNode/meshes/mesh_97AC514DA423A9E6/CIVIC_braking03/keyboard_input.outputs:isPressed>
+                    token node:type = "lightspeed.trex.logic.BoolNot"
+                    int node:typeVersion = 1
+                    custom bool outputs:result
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (211, 532)
                 }
             }
         }
