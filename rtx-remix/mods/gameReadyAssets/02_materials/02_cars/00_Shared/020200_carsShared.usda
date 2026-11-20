@@ -38,10 +38,10 @@ def "Looks" (
                         float3 min = (0, 0, 0)
                     }
                 }
-                displayGroup = "Base Material"
-                displayName = "Albedo Color"
-                doc = """The base albedo color.  (Used if no texture is specified)\r
-\r
+                displayGroup = "Diffuse"
+                displayName = "Albedo Base Color"
+                doc = """The base albedo color to use if no texture is specified
+
 """
                 hidden = false
                 renderType = "color"
@@ -54,10 +54,10 @@ def "Looks" (
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Diffuse"
                 displayName = "Opacity Amount"
-                doc = """0 for completely transparent, 1 for completely opaque.  (Used if no texture is specified)\r
-\r
+                doc = """Used when no albedo texture is specified. 0 for completely transparent, 1 for completly opaque.
+
 """
                 hidden = false
             )
@@ -120,6 +120,17 @@ def "Looks" (
                 displayGroup = "Specular"
                 displayName = "Roughness Amount"
                 doc = """Higher roughness values lead to more blurry reflections
+
+"""
+                hidden = false
+            )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
 
 """
                 hidden = false
@@ -187,6 +198,17 @@ def "Looks" (
 """
                 hidden = false
             )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
+
+"""
+                hidden = false
+            )
             token outputs:out (
                 renderType = "material"
             )
@@ -250,6 +272,17 @@ def "Looks" (
 """
                 hidden = false
             )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
+
+"""
+                hidden = false
+            )
             token outputs:out (
                 renderType = "material"
             )
@@ -275,10 +308,10 @@ def "Looks" (
                         float3 min = (0, 0, 0)
                     }
                 }
-                displayGroup = "Base Material"
-                displayName = "Albedo Color"
-                doc = """The base albedo color.  (Used if no texture is specified)\r
-\r
+                displayGroup = "Diffuse"
+                displayName = "Albedo Base Color"
+                doc = """The base albedo color to use if no texture is specified
+
 """
                 hidden = false
                 renderType = "color"
@@ -291,10 +324,21 @@ def "Looks" (
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Roughness Amount"
-                doc = """Higher roughness values lead to more blurry reflections, use 0 for perfectly smooth.  (Used if no texture is specified).\r
-\r
+                doc = """Higher roughness values lead to more blurry reflections
+
+"""
+                hidden = false
+            )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
+
 """
                 hidden = false
             )
@@ -346,6 +390,17 @@ def "Looks" (
 """
                 hidden = false
             )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
+
+"""
+                hidden = false
+            )
             token outputs:out (
                 renderType = "material"
             )
@@ -391,8 +446,8 @@ def "Looks" (
                 }
                 displayGroup = "Diffuse"
                 displayName = "Albedo Base Color"
-                doc = """The base albedo color to use if no texture is specified\r
-\r
+                doc = """The base albedo color to use if no texture is specified
+
 """
                 hidden = false
                 renderType = "color"
@@ -407,8 +462,8 @@ def "Looks" (
                 }
                 displayGroup = "Specular"
                 displayName = "Metallic Amount"
-                doc = """Metallic Material\r
-\r
+                doc = """Metallic Material
+
 """
                 hidden = false
             )
@@ -422,8 +477,19 @@ def "Looks" (
                 }
                 displayGroup = "Specular"
                 displayName = "Roughness Amount"
-                doc = """Higher roughness values lead to more blurry reflections\r
-\r
+                doc = """Higher roughness values lead to more blurry reflections
+
+"""
+                hidden = false
+            )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
+
 """
                 hidden = false
             )
@@ -448,10 +514,10 @@ def "Looks" (
                 customData = {
                     asset default = @@
                 }
-                displayGroup = "Base Material"
-                displayName = "Albedo/Opacity Map"
-                doc = """The texture specifying the albedo value and the optional opacity value to use in the alpha channel\r
-\r
+                displayGroup = "Diffuse"
+                displayName = "Albedo Map"
+                doc = """The texture specifying the albedo value and the optional opacity value to use in the alpha channel
+
 """
                 hidden = false
                 renderType = "texture_2d"
@@ -466,8 +532,8 @@ def "Looks" (
                 }
                 displayGroup = "Displacement"
                 displayName = "Inwards Displacement"
-                doc = """Ratio of UV width to depth.  If the texture is displayed as 1 meter wide, then a value of 1 means it can be at most 1 meter deep.  A value of 0.1 means that same 1 meter wide quad can be at most 0.1 meters deep.\r
-This parameter is unused.\r
+                doc = """Ratio of UV width to depth.  If the texture is displayed as 1 meter wide, then a value of 1 means it can be at most 1 meter deep.  A value of 0.1 means that same 1 meter wide quad can be at most 0.1 meters deep.
+This parameter is unused.
 """
                 hidden = false
             )
@@ -477,8 +543,8 @@ This parameter is unused.\r
                 }
                 displayGroup = "Displacement"
                 displayName = "Height Map"
-                doc = """A pixel value of 0 is the lowest point.  A pixel value of 1 will be the highest point.\r
-This parameter is unused.\r
+                doc = """A pixel value of 0 is the lowest point.  A pixel value of 1 will be the highest point.
+This parameter is unused.
 """
                 hidden = false
                 renderType = "texture_2d"
@@ -487,7 +553,7 @@ This parameter is unused.\r
                 customData = {
                     asset default = @@
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Metallic Map"
                 hidden = false
                 renderType = "texture_2d"
@@ -496,7 +562,7 @@ This parameter is unused.\r
                 customData = {
                     asset default = @@
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Normal"
                 displayName = "Normal Map"
                 hidden = false
                 renderType = "texture_2d"
@@ -505,13 +571,24 @@ This parameter is unused.\r
                 customData = {
                     asset default = @@
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Roughness Map"
                 doc = """A single channel texture defining roughness per texel.  Higher roughness values lead to more blurry reflections.\r
 \r
 """
                 hidden = false
                 renderType = "texture_2d"
+            )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
+
+"""
+                hidden = false
             )
             token outputs:out (
                 renderType = "material"
@@ -3314,6 +3391,17 @@ This parameter is unused.\r
 """
                 hidden = false
             )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
+
+"""
+                hidden = false
+            )
             token outputs:out (
                 renderType = "material"
             )
@@ -3382,6 +3470,17 @@ This parameter is unused.\r
                 displayGroup = "Specular"
                 displayName = "Roughness Amount"
                 doc = """Higher roughness values lead to more blurry reflections
+
+"""
+                hidden = false
+            )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
 
 """
                 hidden = false
@@ -3485,6 +3584,17 @@ This parameter is unused.
 """
                 hidden = false
             )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
+
+"""
+                hidden = false
+            )
             token outputs:out (
                 renderType = "material"
             )
@@ -3510,10 +3620,10 @@ This parameter is unused.
                         float3 min = (0, 0, 0)
                     }
                 }
-                displayGroup = "Base Material"
-                displayName = "Albedo Color"
-                doc = """The base albedo color.  (Used if no texture is specified)\r
-\r
+                displayGroup = "Diffuse"
+                displayName = "Albedo Base Color"
+                doc = """The base albedo color to use if no texture is specified
+
 """
                 hidden = false
                 renderType = "color"
@@ -3526,10 +3636,10 @@ This parameter is unused.
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Metallic Amount"
-                doc = """How metallic is this material, 0 for not at all, 1 for fully metallic. (Used if no texture is specified).\r
-\r
+                doc = """Metallic Material
+
 """
                 hidden = false
             )
@@ -3537,7 +3647,7 @@ This parameter is unused.
                 customData = {
                     asset default = @@
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Normal"
                 displayName = "Normal Map"
                 hidden = false
                 renderType = "texture_2d"
@@ -3550,10 +3660,21 @@ This parameter is unused.
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Roughness Amount"
-                doc = """Higher roughness values lead to more blurry reflections, use 0 for perfectly smooth.  (Used if no texture is specified).\r
-\r
+                doc = """Higher roughness values lead to more blurry reflections
+
+"""
+                hidden = false
+            )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
+
 """
                 hidden = false
             )
@@ -3582,10 +3703,10 @@ This parameter is unused.
                         float3 min = (0, 0, 0)
                     }
                 }
-                displayGroup = "Base Material"
-                displayName = "Albedo Color"
-                doc = """The base albedo color.  (Used if no texture is specified)\r
-\r
+                displayGroup = "Diffuse"
+                displayName = "Albedo Base Color"
+                doc = """The base albedo color to use if no texture is specified
+
 """
                 hidden = false
                 renderType = "color"
@@ -3598,10 +3719,10 @@ This parameter is unused.
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Metallic Amount"
-                doc = """How metallic is this material, 0 for not at all, 1 for fully metallic. (Used if no texture is specified).\r
-\r
+                doc = """Metallic Material
+
 """
                 hidden = false
             )
@@ -3609,7 +3730,7 @@ This parameter is unused.
                 customData = {
                     asset default = @@
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Normal"
                 displayName = "Normal Map"
                 hidden = false
                 renderType = "texture_2d"
@@ -3622,10 +3743,21 @@ This parameter is unused.
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Roughness Amount"
-                doc = """Higher roughness values lead to more blurry reflections, use 0 for perfectly smooth.  (Used if no texture is specified).\r
-\r
+                doc = """Higher roughness values lead to more blurry reflections
+
+"""
+                hidden = false
+            )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
+
 """
                 hidden = false
             )
@@ -3654,10 +3786,10 @@ This parameter is unused.
                         float3 min = (0, 0, 0)
                     }
                 }
-                displayGroup = "Base Material"
-                displayName = "Albedo Color"
-                doc = """The base albedo color.  (Used if no texture is specified)\r
-\r
+                displayGroup = "Diffuse"
+                displayName = "Albedo Base Color"
+                doc = """The base albedo color to use if no texture is specified
+
 """
                 hidden = false
                 renderType = "color"
@@ -3670,10 +3802,10 @@ This parameter is unused.
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Metallic Amount"
-                doc = """How metallic is this material, 0 for not at all, 1 for fully metallic. (Used if no texture is specified).\r
-\r
+                doc = """Metallic Material
+
 """
                 hidden = false
             )
@@ -3681,7 +3813,7 @@ This parameter is unused.
                 customData = {
                     asset default = @@
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Normal"
                 displayName = "Normal Map"
                 hidden = false
                 renderType = "texture_2d"
@@ -3694,10 +3826,21 @@ This parameter is unused.
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Roughness Amount"
-                doc = """Higher roughness values lead to more blurry reflections, use 0 for perfectly smooth.  (Used if no texture is specified).\r
-\r
+                doc = """Higher roughness values lead to more blurry reflections
+
+"""
+                hidden = false
+            )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
+
 """
                 hidden = false
             )
@@ -3726,10 +3869,10 @@ This parameter is unused.
                         float3 min = (0, 0, 0)
                     }
                 }
-                displayGroup = "Base Material"
-                displayName = "Albedo Color"
-                doc = """The base albedo color.  (Used if no texture is specified)\r
-\r
+                displayGroup = "Diffuse"
+                displayName = "Albedo Base Color"
+                doc = """The base albedo color to use if no texture is specified
+
 """
                 hidden = false
                 renderType = "color"
@@ -3742,10 +3885,10 @@ This parameter is unused.
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Metallic Amount"
-                doc = """How metallic is this material, 0 for not at all, 1 for fully metallic. (Used if no texture is specified).\r
-\r
+                doc = """Metallic Material
+
 """
                 hidden = false
             )
@@ -3753,7 +3896,7 @@ This parameter is unused.
                 customData = {
                     asset default = @@
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Normal"
                 displayName = "Normal Map"
                 hidden = false
                 renderType = "texture_2d"
@@ -3766,10 +3909,21 @@ This parameter is unused.
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Roughness Amount"
-                doc = """Higher roughness values lead to more blurry reflections, use 0 for perfectly smooth.  (Used if no texture is specified).\r
-\r
+                doc = """Higher roughness values lead to more blurry reflections
+
+"""
+                hidden = false
+            )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
+
 """
                 hidden = false
             )
@@ -3798,10 +3952,10 @@ This parameter is unused.
                         float3 min = (0, 0, 0)
                     }
                 }
-                displayGroup = "Base Material"
-                displayName = "Albedo Color"
-                doc = """The base albedo color.  (Used if no texture is specified)\r
-\r
+                displayGroup = "Diffuse"
+                displayName = "Albedo Base Color"
+                doc = """The base albedo color to use if no texture is specified
+
 """
                 hidden = false
                 renderType = "color"
@@ -3814,10 +3968,10 @@ This parameter is unused.
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Metallic Amount"
-                doc = """How metallic is this material, 0 for not at all, 1 for fully metallic. (Used if no texture is specified).\r
-\r
+                doc = """Metallic Material
+
 """
                 hidden = false
             )
@@ -3825,7 +3979,7 @@ This parameter is unused.
                 customData = {
                     asset default = @@
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Normal"
                 displayName = "Normal Map"
                 hidden = false
                 renderType = "texture_2d"
@@ -3838,10 +3992,21 @@ This parameter is unused.
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Roughness Amount"
-                doc = """Higher roughness values lead to more blurry reflections, use 0 for perfectly smooth.  (Used if no texture is specified).\r
-\r
+                doc = """Higher roughness values lead to more blurry reflections
+
+"""
+                hidden = false
+            )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
+
 """
                 hidden = false
             )
@@ -3870,10 +4035,10 @@ This parameter is unused.
                         float3 min = (0, 0, 0)
                     }
                 }
-                displayGroup = "Base Material"
-                displayName = "Albedo Color"
-                doc = """The base albedo color.  (Used if no texture is specified)\r
-\r
+                displayGroup = "Diffuse"
+                displayName = "Albedo Base Color"
+                doc = """The base albedo color to use if no texture is specified
+
 """
                 hidden = false
                 renderType = "color"
@@ -3886,10 +4051,10 @@ This parameter is unused.
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Metallic Amount"
-                doc = """How metallic is this material, 0 for not at all, 1 for fully metallic. (Used if no texture is specified).\r
-\r
+                doc = """Metallic Material
+
 """
                 hidden = false
             )
@@ -3897,7 +4062,7 @@ This parameter is unused.
                 customData = {
                     asset default = @@
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Normal"
                 displayName = "Normal Map"
                 hidden = false
                 renderType = "texture_2d"
@@ -3910,10 +4075,21 @@ This parameter is unused.
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Roughness Amount"
-                doc = """Higher roughness values lead to more blurry reflections, use 0 for perfectly smooth.  (Used if no texture is specified).\r
-\r
+                doc = """Higher roughness values lead to more blurry reflections
+
+"""
+                hidden = false
+            )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
+
 """
                 hidden = false
             )
@@ -3942,10 +4118,10 @@ This parameter is unused.
                         float3 min = (0, 0, 0)
                     }
                 }
-                displayGroup = "Base Material"
-                displayName = "Albedo Color"
-                doc = """The base albedo color.  (Used if no texture is specified)\r
-\r
+                displayGroup = "Diffuse"
+                displayName = "Albedo Base Color"
+                doc = """The base albedo color to use if no texture is specified
+
 """
                 hidden = false
                 renderType = "color"
@@ -3958,10 +4134,10 @@ This parameter is unused.
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Metallic Amount"
-                doc = """How metallic is this material, 0 for not at all, 1 for fully metallic. (Used if no texture is specified).\r
-\r
+                doc = """Metallic Material
+
 """
                 hidden = false
             )
@@ -3969,7 +4145,7 @@ This parameter is unused.
                 customData = {
                     asset default = @@
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Normal"
                 displayName = "Normal Map"
                 hidden = false
                 renderType = "texture_2d"
@@ -3982,10 +4158,21 @@ This parameter is unused.
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Roughness Amount"
-                doc = """Higher roughness values lead to more blurry reflections, use 0 for perfectly smooth.  (Used if no texture is specified).\r
-\r
+                doc = """Higher roughness values lead to more blurry reflections
+
+"""
+                hidden = false
+            )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
+
 """
                 hidden = false
             )
@@ -4014,10 +4201,10 @@ This parameter is unused.
                         float3 min = (0, 0, 0)
                     }
                 }
-                displayGroup = "Base Material"
-                displayName = "Albedo Color"
-                doc = """The base albedo color.  (Used if no texture is specified)\r
-\r
+                displayGroup = "Diffuse"
+                displayName = "Albedo Base Color"
+                doc = """The base albedo color to use if no texture is specified
+
 """
                 hidden = false
                 renderType = "color"
@@ -4030,10 +4217,10 @@ This parameter is unused.
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Metallic Amount"
-                doc = """How metallic is this material, 0 for not at all, 1 for fully metallic. (Used if no texture is specified).\r
-\r
+                doc = """Metallic Material
+
 """
                 hidden = false
             )
@@ -4041,7 +4228,7 @@ This parameter is unused.
                 customData = {
                     asset default = @@
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Normal"
                 displayName = "Normal Map"
                 hidden = false
                 renderType = "texture_2d"
@@ -4054,10 +4241,21 @@ This parameter is unused.
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Roughness Amount"
-                doc = """Higher roughness values lead to more blurry reflections, use 0 for perfectly smooth.  (Used if no texture is specified).\r
-\r
+                doc = """Higher roughness values lead to more blurry reflections
+
+"""
+                hidden = false
+            )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
+
 """
                 hidden = false
             )
@@ -4086,10 +4284,10 @@ This parameter is unused.
                         float3 min = (0, 0, 0)
                     }
                 }
-                displayGroup = "Base Material"
-                displayName = "Albedo Color"
-                doc = """The base albedo color.  (Used if no texture is specified)\r
-\r
+                displayGroup = "Diffuse"
+                displayName = "Albedo Base Color"
+                doc = """The base albedo color to use if no texture is specified
+
 """
                 hidden = false
                 renderType = "color"
@@ -4102,10 +4300,10 @@ This parameter is unused.
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Metallic Amount"
-                doc = """How metallic is this material, 0 for not at all, 1 for fully metallic. (Used if no texture is specified).\r
-\r
+                doc = """Metallic Material
+
 """
                 hidden = false
             )
@@ -4113,7 +4311,7 @@ This parameter is unused.
                 customData = {
                     asset default = @@
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Normal"
                 displayName = "Normal Map"
                 hidden = false
                 renderType = "texture_2d"
@@ -4126,10 +4324,21 @@ This parameter is unused.
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Roughness Amount"
-                doc = """Higher roughness values lead to more blurry reflections, use 0 for perfectly smooth.  (Used if no texture is specified).\r
-\r
+                doc = """Higher roughness values lead to more blurry reflections
+
+"""
+                hidden = false
+            )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
+
 """
                 hidden = false
             )
@@ -4158,10 +4367,10 @@ This parameter is unused.
                         float3 min = (0, 0, 0)
                     }
                 }
-                displayGroup = "Base Material"
-                displayName = "Albedo Color"
-                doc = """The base albedo color.  (Used if no texture is specified)\r
-\r
+                displayGroup = "Diffuse"
+                displayName = "Albedo Base Color"
+                doc = """The base albedo color to use if no texture is specified
+
 """
                 hidden = false
                 renderType = "color"
@@ -4174,10 +4383,10 @@ This parameter is unused.
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Metallic Amount"
-                doc = """How metallic is this material, 0 for not at all, 1 for fully metallic. (Used if no texture is specified).\r
-\r
+                doc = """Metallic Material
+
 """
                 hidden = false
             )
@@ -4185,7 +4394,7 @@ This parameter is unused.
                 customData = {
                     asset default = @@
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Normal"
                 displayName = "Normal Map"
                 hidden = false
                 renderType = "texture_2d"
@@ -4198,10 +4407,21 @@ This parameter is unused.
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Roughness Amount"
-                doc = """Higher roughness values lead to more blurry reflections, use 0 for perfectly smooth.  (Used if no texture is specified).\r
-\r
+                doc = """Higher roughness values lead to more blurry reflections
+
+"""
+                hidden = false
+            )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
+
 """
                 hidden = false
             )
@@ -4230,10 +4450,10 @@ This parameter is unused.
                         float3 min = (0, 0, 0)
                     }
                 }
-                displayGroup = "Base Material"
-                displayName = "Albedo Color"
-                doc = """The base albedo color.  (Used if no texture is specified)\r
-\r
+                displayGroup = "Diffuse"
+                displayName = "Albedo Base Color"
+                doc = """The base albedo color to use if no texture is specified
+
 """
                 hidden = false
                 renderType = "color"
@@ -4246,10 +4466,10 @@ This parameter is unused.
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Metallic Amount"
-                doc = """How metallic is this material, 0 for not at all, 1 for fully metallic. (Used if no texture is specified).\r
-\r
+                doc = """Metallic Material
+
 """
                 hidden = false
             )
@@ -4257,7 +4477,7 @@ This parameter is unused.
                 customData = {
                     asset default = @@
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Normal"
                 displayName = "Normal Map"
                 hidden = false
                 renderType = "texture_2d"
@@ -4270,10 +4490,21 @@ This parameter is unused.
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Roughness Amount"
-                doc = """Higher roughness values lead to more blurry reflections, use 0 for perfectly smooth.  (Used if no texture is specified).\r
-\r
+                doc = """Higher roughness values lead to more blurry reflections
+
+"""
+                hidden = false
+            )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
+
 """
                 hidden = false
             )
@@ -4349,6 +4580,17 @@ This parameter is unused.
 """
                 hidden = false
             )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
+
+"""
+                hidden = false
+            )
             token outputs:out (
                 renderType = "material"
             )
@@ -4374,10 +4616,10 @@ This parameter is unused.
                         float3 min = (0, 0, 0)
                     }
                 }
-                displayGroup = "Base Material"
-                displayName = "Albedo Color"
-                doc = """The base albedo color.  (Used if no texture is specified)\r
-\r
+                displayGroup = "Diffuse"
+                displayName = "Albedo Base Color"
+                doc = """The base albedo color to use if no texture is specified
+
 """
                 hidden = false
                 renderType = "color"
@@ -4390,10 +4632,10 @@ This parameter is unused.
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Metallic Amount"
-                doc = """How metallic is this material, 0 for not at all, 1 for fully metallic. (Used if no texture is specified).\r
-\r
+                doc = """Metallic Material
+
 """
                 hidden = false
             )
@@ -4405,10 +4647,21 @@ This parameter is unused.
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Roughness Amount"
-                doc = """Higher roughness values lead to more blurry reflections, use 0 for perfectly smooth.  (Used if no texture is specified).\r
-\r
+                doc = """Higher roughness values lead to more blurry reflections
+
+"""
+                hidden = false
+            )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
+
 """
                 hidden = false
             )
@@ -4481,6 +4734,17 @@ This parameter is unused.
 """
                 hidden = false
             )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
+
+"""
+                hidden = false
+            )
         }
     }
 
@@ -4503,10 +4767,10 @@ This parameter is unused.
                         float3 min = (0, 0, 0)
                     }
                 }
-                displayGroup = "Base Material"
-                displayName = "Albedo Color"
-                doc = """The base albedo color.  (Used if no texture is specified)\r
-\r
+                displayGroup = "Diffuse"
+                displayName = "Albedo Base Color"
+                doc = """The base albedo color to use if no texture is specified
+
 """
                 hidden = false
                 renderType = "color"
@@ -4521,8 +4785,8 @@ This parameter is unused.
                 }
                 displayGroup = "Displacement"
                 displayName = "Inwards Displacement"
-                doc = """Ratio of UV width to depth.  If the texture is displayed as 1 meter wide, then a value of 1 means it can be at most 1 meter deep.  A value of 0.1 means that same 1 meter wide quad can be at most 0.1 meters deep.\r
-This parameter is unused.\r
+                doc = """Ratio of UV width to depth.  If the texture is displayed as 1 meter wide, then a value of 1 means it can be at most 1 meter deep.  A value of 0.1 means that same 1 meter wide quad can be at most 0.1 meters deep.
+This parameter is unused.
 """
                 hidden = false
             )
@@ -4532,8 +4796,8 @@ This parameter is unused.\r
                 }
                 displayGroup = "Displacement"
                 displayName = "Height Map"
-                doc = """A pixel value of 0 is the lowest point.  A pixel value of 1 will be the highest point.\r
-This parameter is unused.\r
+                doc = """A pixel value of 0 is the lowest point.  A pixel value of 1 will be the highest point.
+This parameter is unused.
 """
                 hidden = false
                 renderType = "texture_2d"
@@ -4546,10 +4810,10 @@ This parameter is unused.\r
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Metallic Amount"
-                doc = """How metallic is this material, 0 for not at all, 1 for fully metallic. (Used if no texture is specified).\r
-\r
+                doc = """Metallic Material
+
 """
                 hidden = false
             )
@@ -4557,7 +4821,7 @@ This parameter is unused.\r
                 customData = {
                     asset default = @@
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Normal"
                 displayName = "Normal Map"
                 hidden = false
                 renderType = "texture_2d"
@@ -4570,10 +4834,21 @@ This parameter is unused.\r
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Roughness Amount"
-                doc = """Higher roughness values lead to more blurry reflections, use 0 for perfectly smooth.  (Used if no texture is specified).\r
-\r
+                doc = """Higher roughness values lead to more blurry reflections
+
+"""
+                hidden = false
+            )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
+
 """
                 hidden = false
             )
@@ -4599,10 +4874,10 @@ This parameter is unused.\r
                         float3 min = (0, 0, 0)
                     }
                 }
-                displayGroup = "Base Material"
-                displayName = "Albedo Color"
-                doc = """The base albedo color.  (Used if no texture is specified)\r
-\r
+                displayGroup = "Diffuse"
+                displayName = "Albedo Base Color"
+                doc = """The base albedo color to use if no texture is specified
+
 """
                 hidden = false
                 renderType = "color"
@@ -4615,10 +4890,10 @@ This parameter is unused.\r
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Metallic Amount"
-                doc = """How metallic is this material, 0 for not at all, 1 for fully metallic. (Used if no texture is specified).\r
-\r
+                doc = """Metallic Material
+
 """
                 hidden = false
             )
@@ -4626,7 +4901,7 @@ This parameter is unused.\r
                 customData = {
                     asset default = @@
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Normal"
                 displayName = "Normal Map"
                 hidden = false
                 renderType = "texture_2d"
@@ -4639,10 +4914,21 @@ This parameter is unused.\r
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Roughness Amount"
-                doc = """Higher roughness values lead to more blurry reflections, use 0 for perfectly smooth.  (Used if no texture is specified).\r
-\r
+                doc = """Higher roughness values lead to more blurry reflections
+
+"""
+                hidden = false
+            )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
+
 """
                 hidden = false
             )
@@ -4668,10 +4954,10 @@ This parameter is unused.\r
                         float3 min = (0, 0, 0)
                     }
                 }
-                displayGroup = "Base Material"
-                displayName = "Albedo Color"
-                doc = """The base albedo color.  (Used if no texture is specified)\r
-\r
+                displayGroup = "Diffuse"
+                displayName = "Albedo Base Color"
+                doc = """The base albedo color to use if no texture is specified
+
 """
                 hidden = false
                 renderType = "color"
@@ -4684,10 +4970,10 @@ This parameter is unused.\r
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Metallic Amount"
-                doc = """How metallic is this material, 0 for not at all, 1 for fully metallic. (Used if no texture is specified).\r
-\r
+                doc = """Metallic Material
+
 """
                 hidden = false
             )
@@ -4695,7 +4981,7 @@ This parameter is unused.\r
                 customData = {
                     asset default = @@
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Normal"
                 displayName = "Normal Map"
                 hidden = false
                 renderType = "texture_2d"
@@ -4708,10 +4994,21 @@ This parameter is unused.\r
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Roughness Amount"
-                doc = """Higher roughness values lead to more blurry reflections, use 0 for perfectly smooth.  (Used if no texture is specified).\r
-\r
+                doc = """Higher roughness values lead to more blurry reflections
+
+"""
+                hidden = false
+            )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
+
 """
                 hidden = false
             )
@@ -4737,10 +5034,10 @@ This parameter is unused.\r
                         float3 min = (0, 0, 0)
                     }
                 }
-                displayGroup = "Base Material"
-                displayName = "Albedo Color"
-                doc = """The base albedo color.  (Used if no texture is specified)\r
-\r
+                displayGroup = "Diffuse"
+                displayName = "Albedo Base Color"
+                doc = """The base albedo color to use if no texture is specified
+
 """
                 hidden = false
                 renderType = "color"
@@ -4753,10 +5050,10 @@ This parameter is unused.\r
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Metallic Amount"
-                doc = """How metallic is this material, 0 for not at all, 1 for fully metallic. (Used if no texture is specified).\r
-\r
+                doc = """Metallic Material
+
 """
                 hidden = false
             )
@@ -4764,7 +5061,7 @@ This parameter is unused.\r
                 customData = {
                     asset default = @@
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Normal"
                 displayName = "Normal Map"
                 hidden = false
                 renderType = "texture_2d"
@@ -4777,10 +5074,21 @@ This parameter is unused.\r
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Roughness Amount"
-                doc = """Higher roughness values lead to more blurry reflections, use 0 for perfectly smooth.  (Used if no texture is specified).\r
-\r
+                doc = """Higher roughness values lead to more blurry reflections
+
+"""
+                hidden = false
+            )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
+
 """
                 hidden = false
             )
@@ -4806,10 +5114,10 @@ This parameter is unused.\r
                         float3 min = (0, 0, 0)
                     }
                 }
-                displayGroup = "Base Material"
-                displayName = "Albedo Color"
-                doc = """The base albedo color.  (Used if no texture is specified)\r
-\r
+                displayGroup = "Diffuse"
+                displayName = "Albedo Base Color"
+                doc = """The base albedo color to use if no texture is specified
+
 """
                 hidden = false
                 renderType = "color"
@@ -4822,10 +5130,10 @@ This parameter is unused.\r
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Metallic Amount"
-                doc = """How metallic is this material, 0 for not at all, 1 for fully metallic. (Used if no texture is specified).\r
-\r
+                doc = """Metallic Material
+
 """
                 hidden = false
             )
@@ -4833,7 +5141,7 @@ This parameter is unused.\r
                 customData = {
                     asset default = @@
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Normal"
                 displayName = "Normal Map"
                 hidden = false
                 renderType = "texture_2d"
@@ -4846,10 +5154,21 @@ This parameter is unused.\r
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Roughness Amount"
-                doc = """Higher roughness values lead to more blurry reflections, use 0 for perfectly smooth.  (Used if no texture is specified).\r
-\r
+                doc = """Higher roughness values lead to more blurry reflections
+
+"""
+                hidden = false
+            )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
+
 """
                 hidden = false
             )
@@ -4875,10 +5194,10 @@ This parameter is unused.\r
                         float3 min = (0, 0, 0)
                     }
                 }
-                displayGroup = "Base Material"
-                displayName = "Albedo Color"
-                doc = """The base albedo color.  (Used if no texture is specified)\r
-\r
+                displayGroup = "Diffuse"
+                displayName = "Albedo Base Color"
+                doc = """The base albedo color to use if no texture is specified
+
 """
                 hidden = false
                 renderType = "color"
@@ -4891,10 +5210,10 @@ This parameter is unused.\r
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Metallic Amount"
-                doc = """How metallic is this material, 0 for not at all, 1 for fully metallic. (Used if no texture is specified).\r
-\r
+                doc = """Metallic Material
+
 """
                 hidden = false
             )
@@ -4902,7 +5221,7 @@ This parameter is unused.\r
                 customData = {
                     asset default = @@
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Normal"
                 displayName = "Normal Map"
                 hidden = false
                 renderType = "texture_2d"
@@ -4915,10 +5234,21 @@ This parameter is unused.\r
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Roughness Amount"
-                doc = """Higher roughness values lead to more blurry reflections, use 0 for perfectly smooth.  (Used if no texture is specified).\r
-\r
+                doc = """Higher roughness values lead to more blurry reflections
+
+"""
+                hidden = false
+            )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
+
 """
                 hidden = false
             )
@@ -4944,10 +5274,10 @@ This parameter is unused.\r
                         float3 min = (0, 0, 0)
                     }
                 }
-                displayGroup = "Base Material"
-                displayName = "Albedo Color"
-                doc = """The base albedo color.  (Used if no texture is specified)\r
-\r
+                displayGroup = "Diffuse"
+                displayName = "Albedo Base Color"
+                doc = """The base albedo color to use if no texture is specified
+
 """
                 hidden = false
                 renderType = "color"
@@ -4960,10 +5290,10 @@ This parameter is unused.\r
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Metallic Amount"
-                doc = """How metallic is this material, 0 for not at all, 1 for fully metallic. (Used if no texture is specified).\r
-\r
+                doc = """Metallic Material
+
 """
                 hidden = false
             )
@@ -4971,7 +5301,7 @@ This parameter is unused.\r
                 customData = {
                     asset default = @@
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Normal"
                 displayName = "Normal Map"
                 hidden = false
                 renderType = "texture_2d"
@@ -4984,10 +5314,21 @@ This parameter is unused.\r
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Roughness Amount"
-                doc = """Higher roughness values lead to more blurry reflections, use 0 for perfectly smooth.  (Used if no texture is specified).\r
-\r
+                doc = """Higher roughness values lead to more blurry reflections
+
+"""
+                hidden = false
+            )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
+
 """
                 hidden = false
             )
@@ -5013,10 +5354,10 @@ This parameter is unused.\r
                         float3 min = (0, 0, 0)
                     }
                 }
-                displayGroup = "Base Material"
-                displayName = "Albedo Color"
-                doc = """The base albedo color.  (Used if no texture is specified)\r
-\r
+                displayGroup = "Diffuse"
+                displayName = "Albedo Base Color"
+                doc = """The base albedo color to use if no texture is specified
+
 """
                 hidden = false
                 renderType = "color"
@@ -5029,10 +5370,10 @@ This parameter is unused.\r
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Metallic Amount"
-                doc = """How metallic is this material, 0 for not at all, 1 for fully metallic. (Used if no texture is specified).\r
-\r
+                doc = """Metallic Material
+
 """
                 hidden = false
             )
@@ -5040,7 +5381,7 @@ This parameter is unused.\r
                 customData = {
                     asset default = @@
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Normal"
                 displayName = "Normal Map"
                 hidden = false
                 renderType = "texture_2d"
@@ -5053,10 +5394,21 @@ This parameter is unused.\r
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Roughness Amount"
-                doc = """Higher roughness values lead to more blurry reflections, use 0 for perfectly smooth.  (Used if no texture is specified).\r
-\r
+                doc = """Higher roughness values lead to more blurry reflections
+
+"""
+                hidden = false
+            )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
+
 """
                 hidden = false
             )
@@ -5082,10 +5434,10 @@ This parameter is unused.\r
                         float3 min = (0, 0, 0)
                     }
                 }
-                displayGroup = "Base Material"
-                displayName = "Albedo Color"
-                doc = """The base albedo color.  (Used if no texture is specified)\r
-\r
+                displayGroup = "Diffuse"
+                displayName = "Albedo Base Color"
+                doc = """The base albedo color to use if no texture is specified
+
 """
                 hidden = false
                 renderType = "color"
@@ -5098,10 +5450,10 @@ This parameter is unused.\r
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Metallic Amount"
-                doc = """How metallic is this material, 0 for not at all, 1 for fully metallic. (Used if no texture is specified).\r
-\r
+                doc = """Metallic Material
+
 """
                 hidden = false
             )
@@ -5109,7 +5461,7 @@ This parameter is unused.\r
                 customData = {
                     asset default = @@
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Normal"
                 displayName = "Normal Map"
                 hidden = false
                 renderType = "texture_2d"
@@ -5122,10 +5474,21 @@ This parameter is unused.\r
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Roughness Amount"
-                doc = """Higher roughness values lead to more blurry reflections, use 0 for perfectly smooth.  (Used if no texture is specified).\r
-\r
+                doc = """Higher roughness values lead to more blurry reflections
+
+"""
+                hidden = false
+            )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
+
 """
                 hidden = false
             )
@@ -5151,10 +5514,10 @@ This parameter is unused.\r
                         float3 min = (0, 0, 0)
                     }
                 }
-                displayGroup = "Base Material"
-                displayName = "Albedo Color"
-                doc = """The base albedo color.  (Used if no texture is specified)\r
-\r
+                displayGroup = "Diffuse"
+                displayName = "Albedo Base Color"
+                doc = """The base albedo color to use if no texture is specified
+
 """
                 hidden = false
                 renderType = "color"
@@ -5167,10 +5530,10 @@ This parameter is unused.\r
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Metallic Amount"
-                doc = """How metallic is this material, 0 for not at all, 1 for fully metallic. (Used if no texture is specified).\r
-\r
+                doc = """Metallic Material
+
 """
                 hidden = false
             )
@@ -5178,7 +5541,7 @@ This parameter is unused.\r
                 customData = {
                     asset default = @@
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Normal"
                 displayName = "Normal Map"
                 hidden = false
                 renderType = "texture_2d"
@@ -5191,10 +5554,21 @@ This parameter is unused.\r
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Roughness Amount"
-                doc = """Higher roughness values lead to more blurry reflections, use 0 for perfectly smooth.  (Used if no texture is specified).\r
-\r
+                doc = """Higher roughness values lead to more blurry reflections
+
+"""
+                hidden = false
+            )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
+
 """
                 hidden = false
             )
@@ -5220,10 +5594,10 @@ This parameter is unused.\r
                         float3 min = (0, 0, 0)
                     }
                 }
-                displayGroup = "Base Material"
-                displayName = "Albedo Color"
-                doc = """The base albedo color.  (Used if no texture is specified)\r
-\r
+                displayGroup = "Diffuse"
+                displayName = "Albedo Base Color"
+                doc = """The base albedo color to use if no texture is specified
+
 """
                 hidden = false
                 renderType = "color"
@@ -5236,10 +5610,10 @@ This parameter is unused.\r
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Metallic Amount"
-                doc = """How metallic is this material, 0 for not at all, 1 for fully metallic. (Used if no texture is specified).\r
-\r
+                doc = """Metallic Material
+
 """
                 hidden = false
             )
@@ -5247,7 +5621,7 @@ This parameter is unused.\r
                 customData = {
                     asset default = @@
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Normal"
                 displayName = "Normal Map"
                 hidden = false
                 renderType = "texture_2d"
@@ -5260,10 +5634,21 @@ This parameter is unused.\r
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Roughness Amount"
-                doc = """Higher roughness values lead to more blurry reflections, use 0 for perfectly smooth.  (Used if no texture is specified).\r
-\r
+                doc = """Higher roughness values lead to more blurry reflections
+
+"""
+                hidden = false
+            )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
+
 """
                 hidden = false
             )
@@ -5289,10 +5674,10 @@ This parameter is unused.\r
                         float3 min = (0, 0, 0)
                     }
                 }
-                displayGroup = "Base Material"
-                displayName = "Albedo Color"
-                doc = """The base albedo color.  (Used if no texture is specified)\r
-\r
+                displayGroup = "Diffuse"
+                displayName = "Albedo Base Color"
+                doc = """The base albedo color to use if no texture is specified
+
 """
                 hidden = false
                 renderType = "color"
@@ -5305,10 +5690,10 @@ This parameter is unused.\r
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Metallic Amount"
-                doc = """How metallic is this material, 0 for not at all, 1 for fully metallic. (Used if no texture is specified).\r
-\r
+                doc = """Metallic Material
+
 """
                 hidden = false
             )
@@ -5316,7 +5701,7 @@ This parameter is unused.\r
                 customData = {
                     asset default = @@
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Normal"
                 displayName = "Normal Map"
                 hidden = false
                 renderType = "texture_2d"
@@ -5329,10 +5714,21 @@ This parameter is unused.\r
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Roughness Amount"
-                doc = """Higher roughness values lead to more blurry reflections, use 0 for perfectly smooth.  (Used if no texture is specified).\r
-\r
+                doc = """Higher roughness values lead to more blurry reflections
+
+"""
+                hidden = false
+            )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
+
 """
                 hidden = false
             )
@@ -5358,10 +5754,10 @@ This parameter is unused.\r
                         float3 min = (0, 0, 0)
                     }
                 }
-                displayGroup = "Base Material"
-                displayName = "Albedo Color"
-                doc = """The base albedo color.  (Used if no texture is specified)\r
-\r
+                displayGroup = "Diffuse"
+                displayName = "Albedo Base Color"
+                doc = """The base albedo color to use if no texture is specified
+
 """
                 hidden = false
                 renderType = "color"
@@ -5374,10 +5770,10 @@ This parameter is unused.\r
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Metallic Amount"
-                doc = """How metallic is this material, 0 for not at all, 1 for fully metallic. (Used if no texture is specified).\r
-\r
+                doc = """Metallic Material
+
 """
                 hidden = false
             )
@@ -5389,10 +5785,21 @@ This parameter is unused.\r
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Roughness Amount"
-                doc = """Higher roughness values lead to more blurry reflections, use 0 for perfectly smooth.  (Used if no texture is specified).\r
-\r
+                doc = """Higher roughness values lead to more blurry reflections
+
+"""
+                hidden = false
+            )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
+
 """
                 hidden = false
             )
@@ -5418,10 +5825,10 @@ This parameter is unused.\r
                         float3 min = (0, 0, 0)
                     }
                 }
-                displayGroup = "Base Material"
-                displayName = "Albedo Color"
-                doc = """The base albedo color.  (Used if no texture is specified)\r
-\r
+                displayGroup = "Diffuse"
+                displayName = "Albedo Base Color"
+                doc = """The base albedo color to use if no texture is specified
+
 """
                 hidden = false
                 renderType = "color"
@@ -5434,10 +5841,10 @@ This parameter is unused.\r
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Metallic Amount"
-                doc = """How metallic is this material, 0 for not at all, 1 for fully metallic. (Used if no texture is specified).\r
-\r
+                doc = """Metallic Material
+
 """
                 hidden = false
             )
@@ -5445,7 +5852,7 @@ This parameter is unused.\r
                 customData = {
                     asset default = @@
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Normal"
                 displayName = "Normal Map"
                 hidden = false
                 renderType = "texture_2d"
@@ -5458,10 +5865,21 @@ This parameter is unused.\r
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Roughness Amount"
-                doc = """Higher roughness values lead to more blurry reflections, use 0 for perfectly smooth.  (Used if no texture is specified).\r
-\r
+                doc = """Higher roughness values lead to more blurry reflections
+
+"""
+                hidden = false
+            )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
+
 """
                 hidden = false
             )
@@ -5561,6 +5979,17 @@ This parameter is unused.
 """
                 hidden = false
             )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
+
+"""
+                hidden = false
+            )
         }
     }
 
@@ -5583,10 +6012,10 @@ This parameter is unused.
                         float3 min = (0, 0, 0)
                     }
                 }
-                displayGroup = "Base Material"
-                displayName = "Albedo Color"
-                doc = """The base albedo color.  (Used if no texture is specified)\r
-\r
+                displayGroup = "Diffuse"
+                displayName = "Albedo Base Color"
+                doc = """The base albedo color to use if no texture is specified
+
 """
                 hidden = false
                 renderType = "color"
@@ -5599,10 +6028,10 @@ This parameter is unused.
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Metallic Amount"
-                doc = """How metallic is this material, 0 for not at all, 1 for fully metallic. (Used if no texture is specified).\r
-\r
+                doc = """Metallic Material
+
 """
                 hidden = false
             )
@@ -5610,7 +6039,7 @@ This parameter is unused.
                 customData = {
                     asset default = @@
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Normal"
                 displayName = "Normal Map"
                 hidden = false
                 renderType = "texture_2d"
@@ -5623,10 +6052,21 @@ This parameter is unused.
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Roughness Amount"
-                doc = """Higher roughness values lead to more blurry reflections, use 0 for perfectly smooth.  (Used if no texture is specified).\r
-\r
+                doc = """Higher roughness values lead to more blurry reflections
+
+"""
+                hidden = false
+            )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
+
 """
                 hidden = false
             )
@@ -5652,10 +6092,10 @@ This parameter is unused.
                         float3 min = (0, 0, 0)
                     }
                 }
-                displayGroup = "Base Material"
-                displayName = "Albedo Color"
-                doc = """The base albedo color.  (Used if no texture is specified)\r
-\r
+                displayGroup = "Diffuse"
+                displayName = "Albedo Base Color"
+                doc = """The base albedo color to use if no texture is specified
+
 """
                 hidden = false
                 renderType = "color"
@@ -5668,10 +6108,10 @@ This parameter is unused.
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Metallic Amount"
-                doc = """How metallic is this material, 0 for not at all, 1 for fully metallic. (Used if no texture is specified).\r
-\r
+                doc = """Metallic Material
+
 """
                 hidden = false
             )
@@ -5679,7 +6119,7 @@ This parameter is unused.
                 customData = {
                     asset default = @@
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Normal"
                 displayName = "Normal Map"
                 hidden = false
                 renderType = "texture_2d"
@@ -5692,10 +6132,21 @@ This parameter is unused.
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Roughness Amount"
-                doc = """Higher roughness values lead to more blurry reflections, use 0 for perfectly smooth.  (Used if no texture is specified).\r
-\r
+                doc = """Higher roughness values lead to more blurry reflections
+
+"""
+                hidden = false
+            )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
+
 """
                 hidden = false
             )
@@ -5721,10 +6172,10 @@ This parameter is unused.
                         float3 min = (0, 0, 0)
                     }
                 }
-                displayGroup = "Base Material"
-                displayName = "Albedo Color"
-                doc = """The base albedo color.  (Used if no texture is specified)\r
-\r
+                displayGroup = "Diffuse"
+                displayName = "Albedo Base Color"
+                doc = """The base albedo color to use if no texture is specified
+
 """
                 hidden = false
                 renderType = "color"
@@ -5737,10 +6188,10 @@ This parameter is unused.
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Metallic Amount"
-                doc = """How metallic is this material, 0 for not at all, 1 for fully metallic. (Used if no texture is specified).\r
-\r
+                doc = """Metallic Material
+
 """
                 hidden = false
             )
@@ -5748,7 +6199,7 @@ This parameter is unused.
                 customData = {
                     asset default = @@
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Normal"
                 displayName = "Normal Map"
                 hidden = false
                 renderType = "texture_2d"
@@ -5761,10 +6212,21 @@ This parameter is unused.
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Roughness Amount"
-                doc = """Higher roughness values lead to more blurry reflections, use 0 for perfectly smooth.  (Used if no texture is specified).\r
-\r
+                doc = """Higher roughness values lead to more blurry reflections
+
+"""
+                hidden = false
+            )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
+
 """
                 hidden = false
             )
@@ -5790,10 +6252,10 @@ This parameter is unused.
                         float3 min = (0, 0, 0)
                     }
                 }
-                displayGroup = "Base Material"
-                displayName = "Albedo Color"
-                doc = """The base albedo color.  (Used if no texture is specified)\r
-\r
+                displayGroup = "Diffuse"
+                displayName = "Albedo Base Color"
+                doc = """The base albedo color to use if no texture is specified
+
 """
                 hidden = false
                 renderType = "color"
@@ -5806,10 +6268,10 @@ This parameter is unused.
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Metallic Amount"
-                doc = """How metallic is this material, 0 for not at all, 1 for fully metallic. (Used if no texture is specified).\r
-\r
+                doc = """Metallic Material
+
 """
                 hidden = false
             )
@@ -5817,7 +6279,7 @@ This parameter is unused.
                 customData = {
                     asset default = @@
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Normal"
                 displayName = "Normal Map"
                 hidden = false
                 renderType = "texture_2d"
@@ -5830,10 +6292,21 @@ This parameter is unused.
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Roughness Amount"
-                doc = """Higher roughness values lead to more blurry reflections, use 0 for perfectly smooth.  (Used if no texture is specified).\r
-\r
+                doc = """Higher roughness values lead to more blurry reflections
+
+"""
+                hidden = false
+            )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
+
 """
                 hidden = false
             )
@@ -5859,10 +6332,10 @@ This parameter is unused.
                         float3 min = (0, 0, 0)
                     }
                 }
-                displayGroup = "Base Material"
-                displayName = "Albedo Color"
-                doc = """The base albedo color.  (Used if no texture is specified)\r
-\r
+                displayGroup = "Diffuse"
+                displayName = "Albedo Base Color"
+                doc = """The base albedo color to use if no texture is specified
+
 """
                 hidden = false
                 renderType = "color"
@@ -5875,10 +6348,10 @@ This parameter is unused.
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Metallic Amount"
-                doc = """How metallic is this material, 0 for not at all, 1 for fully metallic. (Used if no texture is specified).\r
-\r
+                doc = """Metallic Material
+
 """
                 hidden = false
             )
@@ -5886,7 +6359,7 @@ This parameter is unused.
                 customData = {
                     asset default = @@
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Normal"
                 displayName = "Normal Map"
                 hidden = false
                 renderType = "texture_2d"
@@ -5899,10 +6372,21 @@ This parameter is unused.
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Roughness Amount"
-                doc = """Higher roughness values lead to more blurry reflections, use 0 for perfectly smooth.  (Used if no texture is specified).\r
-\r
+                doc = """Higher roughness values lead to more blurry reflections
+
+"""
+                hidden = false
+            )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
+
 """
                 hidden = false
             )
@@ -5928,10 +6412,10 @@ This parameter is unused.
                         float3 min = (0, 0, 0)
                     }
                 }
-                displayGroup = "Base Material"
-                displayName = "Albedo Color"
-                doc = """The base albedo color.  (Used if no texture is specified)\r
-\r
+                displayGroup = "Diffuse"
+                displayName = "Albedo Base Color"
+                doc = """The base albedo color to use if no texture is specified
+
 """
                 hidden = false
                 renderType = "color"
@@ -5944,10 +6428,10 @@ This parameter is unused.
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Metallic Amount"
-                doc = """How metallic is this material, 0 for not at all, 1 for fully metallic. (Used if no texture is specified).\r
-\r
+                doc = """Metallic Material
+
 """
                 hidden = false
             )
@@ -5955,7 +6439,7 @@ This parameter is unused.
                 customData = {
                     asset default = @@
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Normal"
                 displayName = "Normal Map"
                 hidden = false
                 renderType = "texture_2d"
@@ -5968,10 +6452,21 @@ This parameter is unused.
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Roughness Amount"
-                doc = """Higher roughness values lead to more blurry reflections, use 0 for perfectly smooth.  (Used if no texture is specified).\r
-\r
+                doc = """Higher roughness values lead to more blurry reflections
+
+"""
+                hidden = false
+            )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
+
 """
                 hidden = false
             )
@@ -6044,6 +6539,17 @@ This parameter is unused.
 """
                 hidden = false
             )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
+
+"""
+                hidden = false
+            )
         }
     }
 
@@ -6066,10 +6572,10 @@ This parameter is unused.
                         float3 min = (0, 0, 0)
                     }
                 }
-                displayGroup = "Base Material"
-                displayName = "Albedo Color"
-                doc = """The base albedo color.  (Used if no texture is specified)\r
-\r
+                displayGroup = "Diffuse"
+                displayName = "Albedo Base Color"
+                doc = """The base albedo color to use if no texture is specified
+
 """
                 hidden = false
                 renderType = "color"
@@ -6082,10 +6588,10 @@ This parameter is unused.
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Metallic Amount"
-                doc = """How metallic is this material, 0 for not at all, 1 for fully metallic. (Used if no texture is specified).\r
-\r
+                doc = """Metallic Material
+
 """
                 hidden = false
             )
@@ -6093,7 +6599,7 @@ This parameter is unused.
                 customData = {
                     asset default = @@
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Normal"
                 displayName = "Normal Map"
                 hidden = false
                 renderType = "texture_2d"
@@ -6106,10 +6612,21 @@ This parameter is unused.
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Roughness Amount"
-                doc = """Higher roughness values lead to more blurry reflections, use 0 for perfectly smooth.  (Used if no texture is specified).\r
-\r
+                doc = """Higher roughness values lead to more blurry reflections
+
+"""
+                hidden = false
+            )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
+
 """
                 hidden = false
             )
@@ -6135,10 +6652,10 @@ This parameter is unused.
                         float3 min = (0, 0, 0)
                     }
                 }
-                displayGroup = "Base Material"
-                displayName = "Albedo Color"
-                doc = """The base albedo color.  (Used if no texture is specified)\r
-\r
+                displayGroup = "Diffuse"
+                displayName = "Albedo Base Color"
+                doc = """The base albedo color to use if no texture is specified
+
 """
                 hidden = false
                 renderType = "color"
@@ -6151,10 +6668,10 @@ This parameter is unused.
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Metallic Amount"
-                doc = """How metallic is this material, 0 for not at all, 1 for fully metallic. (Used if no texture is specified).\r
-\r
+                doc = """Metallic Material
+
 """
                 hidden = false
             )
@@ -6162,7 +6679,7 @@ This parameter is unused.
                 customData = {
                     asset default = @@
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Normal"
                 displayName = "Normal Map"
                 hidden = false
                 renderType = "texture_2d"
@@ -6175,10 +6692,21 @@ This parameter is unused.
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Roughness Amount"
-                doc = """Higher roughness values lead to more blurry reflections, use 0 for perfectly smooth.  (Used if no texture is specified).\r
-\r
+                doc = """Higher roughness values lead to more blurry reflections
+
+"""
+                hidden = false
+            )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
+
 """
                 hidden = false
             )
@@ -6204,10 +6732,10 @@ This parameter is unused.
                         float3 min = (0, 0, 0)
                     }
                 }
-                displayGroup = "Base Material"
-                displayName = "Albedo Color"
-                doc = """The base albedo color.  (Used if no texture is specified)\r
-\r
+                displayGroup = "Diffuse"
+                displayName = "Albedo Base Color"
+                doc = """The base albedo color to use if no texture is specified
+
 """
                 hidden = false
                 renderType = "color"
@@ -6220,10 +6748,10 @@ This parameter is unused.
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Metallic Amount"
-                doc = """How metallic is this material, 0 for not at all, 1 for fully metallic. (Used if no texture is specified).\r
-\r
+                doc = """Metallic Material
+
 """
                 hidden = false
             )
@@ -6231,7 +6759,7 @@ This parameter is unused.
                 customData = {
                     asset default = @@
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Normal"
                 displayName = "Normal Map"
                 hidden = false
                 renderType = "texture_2d"
@@ -6244,10 +6772,21 @@ This parameter is unused.
                         float min = 0
                     }
                 }
-                displayGroup = "Base Material"
+                displayGroup = "Specular"
                 displayName = "Roughness Amount"
-                doc = """Higher roughness values lead to more blurry reflections, use 0 for perfectly smooth.  (Used if no texture is specified).\r
-\r
+                doc = """Higher roughness values lead to more blurry reflections
+
+"""
+                hidden = false
+            )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
+
 """
                 hidden = false
             )
@@ -6316,6 +6855,17 @@ This parameter is unused.
                 displayGroup = "Specular"
                 displayName = "Roughness Amount"
                 doc = """Higher roughness values lead to more blurry reflections
+
+"""
+                hidden = false
+            )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
 
 """
                 hidden = false
@@ -6478,6 +7028,17 @@ This parameter is unused.
                 hidden = false
                 renderType = "texture_2d"
             )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
+
+"""
+                hidden = false
+            )
             token outputs:out (
                 renderType = "material"
             )
@@ -6507,21 +7068,6 @@ This parameter is unused.
 """
                 hidden = false
                 renderType = "texture_2d"
-            )
-            float inputs:displace_out = 0.01 (
-                customData = {
-                    float default = 1
-                    dictionary range = {
-                        float max = 255
-                        float min = 0
-                    }
-                }
-                displayGroup = "Displacement"
-                displayName = "Inwards Displacement"
-                doc = """Ratio of UV width to depth.  If the texture is displayed as 1 meter wide, then a value of 1 means it can be at most 1 meter deep.  A value of 0.1 means that same 1 meter wide quad can be at most 0.1 meters deep.
-This parameter is unused.
-"""
-                hidden = false
             )
             asset inputs:height_texture = @./trafficShared_wheelTireMat_Height.dds@ (
                 colorSpace = "auto"
@@ -6570,6 +7116,17 @@ This parameter is unused.
                 displayName = "Roughness Map"
                 hidden = false
                 renderType = "texture_2d"
+            )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
+
+"""
+                hidden = false
             )
             token outputs:out (
                 renderType = "material"
@@ -6916,6 +7473,17 @@ This parameter is unused.
                 hidden = false
                 renderType = "texture_2d"
             )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
+
+"""
+                hidden = false
+            )
             token outputs:out (
                 renderType = "material"
             )
@@ -7071,6 +7639,17 @@ This parameter is unused.
                 displayGroup = "Specular"
                 displayName = "Roughness Amount"
                 doc = """Higher roughness values lead to more blurry reflections
+
+"""
+                hidden = false
+            )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
 
 """
                 hidden = false
@@ -7427,6 +8006,17 @@ This parameter is unused.
                 hidden = false
                 renderType = "texture_2d"
             )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
+
+"""
+                hidden = false
+            )
             token outputs:out (
                 renderType = "material"
             )
@@ -7591,6 +8181,17 @@ This parameter is unused.
                 displayGroup = "Specular"
                 displayName = "Roughness Amount"
                 doc = """Higher roughness values lead to more blurry reflections
+
+"""
+                hidden = false
+            )
+            bool inputs:use_legacy_alpha_state = 0 (
+                customData = {
+                    bool default = 1
+                }
+                displayGroup = "Material Flags"
+                displayName = "Use Legacy Alpha State"
+                doc = """Indicates if the alpha state should be derived from legacy information (the drawcall), or specified in the MDL.
 
 """
                 hidden = false

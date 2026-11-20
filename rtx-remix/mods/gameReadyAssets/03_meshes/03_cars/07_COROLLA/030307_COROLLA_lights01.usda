@@ -2302,6 +2302,235 @@ over "RootNode"
                 double3 xformOp:translate = (-1.665467809457862, 0.73839, 0.7283775761149826)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
             }
+
+            def SphereLight "SphereLight_02" (
+                prepend apiSchemas = ["ShapingAPI"]
+            )
+            {
+                float3[] extent = [(-500, -500, -500), (500, 500, 500)]
+                color3f inputs:color = (0.95, 0.59747195, 0.16660447)
+                float inputs:exposure = 9
+                float inputs:intensity = 1
+                float inputs:radius = 0.01
+                float inputs:shaping:cone:angle = 180
+                float inputs:shaping:cone:softness
+                float inputs:shaping:focus
+                color3f inputs:shaping:focusTint
+                asset inputs:shaping:ies:file
+                custom int omni:rtx:usdluxVersion = 2505
+                double3 xformOp:rotateXYZ = (90, 0, 90)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (1.9000640746964668, -0.705323964150248, 0.624003168133357)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+
+            def OmniGraph "COROLLA_turning01"
+            {
+                token evaluationMode = "Automatic"
+                token evaluator:type = "component"
+                token fabricCacheBacking = "Shared"
+                int2 fileFormatVersion = (1, 9)
+                token pipelineStage = "pipelineStageSimulation"
+
+                def OmniGraphNode "keyboard_input" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom token inputs:keyString = "3"
+                    token node:type = "lightspeed.trex.logic.KeyboardInput"
+                    int node:typeVersion = 1
+                    custom bool outputs:isPressed
+                    custom bool outputs:wasClicked
+                    custom bool outputs:wasJustPressed
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (65, 339)
+                }
+
+                def OmniGraphNode "toggle" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom bool inputs:defaultState
+                    custom bool inputs:triggerToggle
+                    prepend bool inputs:triggerToggle.connect = </RootNode/meshes/mesh_D682274E5EF72954/COROLLA_turning01/keyboard_input.outputs:wasJustPressed>
+                    token node:type = "lightspeed.trex.logic.Toggle"
+                    int node:typeVersion = 1
+                    custom bool outputs:isOn
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (71, 499)
+                }
+
+                def OmniGraphNode "time" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom bool inputs:enabled
+                    prepend bool inputs:enabled.connect = </RootNode/meshes/mesh_D682274E5EF72954/COROLLA_turning01/toggle.outputs:isOn>
+                    custom bool inputs:resetWhenDisabled
+                    custom float inputs:speedMultiplier
+                    token node:type = "lightspeed.trex.logic.Time"
+                    int node:typeVersion = 1
+                    custom float outputs:currentTime
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (283, 520)
+                }
+
+                def OmniGraphNode "loop" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom token inputs:loopingType (
+                        allowedTokens = ["Clamp", "Loop", "NoLoop", "PingPong"]
+                    )
+                    custom token inputs:maxRange (
+                        customData = {
+                            dictionary omni = {
+                                dictionary graph = {
+                                    float attrValue = 0
+                                    string resolvedType = "float"
+                                }
+                            }
+                        }
+                    )
+                    prepend token inputs:maxRange.connect = </RootNode/meshes/mesh_D682274E5EF72954/COROLLA_turning01/constant_number.inputs:value>
+                    custom token inputs:minRange (
+                        customData = {
+                            dictionary omni = {
+                                dictionary graph = {
+                                    string resolvedType = "float"
+                                }
+                            }
+                        }
+                    )
+                    custom token inputs:value
+                    prepend token inputs:value.connect = </RootNode/meshes/mesh_D682274E5EF72954/COROLLA_turning01/time.outputs:currentTime>
+                    token node:type = "lightspeed.trex.logic.Loop"
+                    int node:typeVersion = 1
+                    custom bool outputs:isReversing
+                    custom token outputs:loopedValue
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (520, 520)
+                }
+
+                def OmniGraphNode "less_than" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom float inputs:a
+                    prepend float inputs:a.connect = </RootNode/meshes/mesh_D682274E5EF72954/COROLLA_turning01/loop.outputs:loopedValue>
+                    custom float inputs:b = 0.6
+                    token node:type = "lightspeed.trex.logic.LessThan"
+                    int node:typeVersion = 1
+                    custom bool outputs:result
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (758, 412.8108)
+                }
+
+                def OmniGraphNode "bool_and" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom bool inputs:a
+                    prepend bool inputs:a.connect = </RootNode/meshes/mesh_D682274E5EF72954/COROLLA_turning01/toggle.outputs:isOn>
+                    custom bool inputs:b
+                    prepend bool inputs:b.connect = </RootNode/meshes/mesh_D682274E5EF72954/COROLLA_turning01/less_than.outputs:result>
+                    token node:type = "lightspeed.trex.logic.BoolAnd"
+                    int node:typeVersion = 1
+                    custom bool outputs:result
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (768, 647)
+                }
+
+                def OmniGraphNode "constant_number" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom float inputs:value = 1.2
+                    token node:type = "lightspeed.trex.logic.ConstFloat"
+                    int node:typeVersion = 1
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (283, 691)
+                }
+
+                def OmniGraphNode "light_override" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom float3 inputs:colorTint
+                    custom float inputs:coneAngleMultiplier
+                    custom float inputs:coneSoftnessOffset
+                    custom bool inputs:enabled
+                    prepend bool inputs:enabled.connect = </RootNode/meshes/mesh_D682274E5EF72954/COROLLA_turning01/bool_and.outputs:result>
+                    custom float inputs:exposureOffset
+                    custom float inputs:focusOffset
+                    custom float inputs:intensityMultiplier
+                    custom float inputs:sizeMultiplier
+                    custom rel inputs:target = </RootNode/meshes/mesh_D682274E5EF72954/SphereLight_02> (
+                        customData = {
+                            dictionary omni = {
+                                dictionary graph = {
+                                    string relType = "target"
+                                }
+                            }
+                        }
+                    )
+                    custom float inputs:volumetricMultiplier
+                    token node:type = "lightspeed.trex.logic.LightOverride"
+                    int node:typeVersion = 1
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (1054, 640)
+                }
+
+                def OmniGraphNode "light_override_01" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom float3 inputs:colorTint
+                    custom float inputs:coneAngleMultiplier
+                    custom float inputs:coneSoftnessOffset
+                    custom bool inputs:enabled
+                    prepend bool inputs:enabled.connect = </RootNode/meshes/mesh_D682274E5EF72954/COROLLA_turning01/bool_and.outputs:result>
+                    custom float inputs:exposureOffset
+                    custom float inputs:focusOffset
+                    custom float inputs:intensityMultiplier
+                    custom float inputs:sizeMultiplier
+                    custom rel inputs:target = </RootNode/meshes/mesh_D682274E5EF72954/SphereLight_03> (
+                        customData = {
+                            dictionary omni = {
+                                dictionary graph = {
+                                    string relType = "target"
+                                }
+                            }
+                        }
+                    )
+                    custom float inputs:volumetricMultiplier
+                    token node:type = "lightspeed.trex.logic.LightOverride"
+                    int node:typeVersion = 1
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (1094, 680)
+                }
+            }
+
+            def SphereLight "SphereLight_03" (
+                prepend apiSchemas = ["ShapingAPI"]
+            )
+            {
+                float3[] extent = [(-500, -500, -500), (500, 500, 500)]
+                color3f inputs:color = (0.95, 0.59747195, 0.16660447)
+                float inputs:exposure = 10
+                float inputs:intensity = 1
+                float inputs:radius = 0.01
+                float inputs:shaping:cone:angle = 180
+                float inputs:shaping:cone:softness
+                float inputs:shaping:focus
+                color3f inputs:shaping:focusTint
+                asset inputs:shaping:ies:file
+                custom int omni:rtx:usdluxVersion = 2505
+                double3 xformOp:rotateXYZ = (90, 0, 90)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (-1.8387913046968682, -0.6298212884066041, 0.7132657245036452)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
         }
     }
 }

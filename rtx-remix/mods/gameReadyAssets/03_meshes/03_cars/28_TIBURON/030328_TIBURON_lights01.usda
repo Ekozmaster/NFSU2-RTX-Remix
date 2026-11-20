@@ -7,883 +7,1103 @@ over "RootNode"
 {
     over "meshes"
     {
-        over "mesh_F4781F2AF783F631"
+        over "mesh_296E1A71EC505F5C"
         {
-            custom int preserveOriginalDrawCall = 1
+            def Xform "frontGr01" (
+                references = @./TIBURON_frontGroup01.usd@
+            )
+            {
+                double3 xformOp:rotateXYZ = (0, 0, 0)
+                double3 xformOp:scale = (1.05, 1, 1)
+                double3 xformOp:translate = (-0.101, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
 
-            def SphereLight "Small_Light_01" (
+                over "XForms"
+                {
+                    float3 xformOp:rotateXYZ = (90, 0, 0)
+                    float3 xformOp:scale = (1, 1, 1)
+
+                    over "World"
+                    {
+                        over "TIBURON_frontGroup01"
+                        {
+                            over "TIBURON_frontGroup01_Glass_orange_normalType28_TIBURON_frontGroup01_Geo" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </Looks/Glass_Orange_Normal_Type_28> (
+                                    bindMaterialAs = "weakerThanDescendants"
+                                )
+                            }
+
+                            over "TIBURON_frontGroup01_Geo_TIBURON_frontGroup01_Plastic_black" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </Looks/Plastic_Black> (
+                                    bindMaterialAs = "weakerThanDescendants"
+                                )
+                            }
+
+                            over "TIBURON_frontGroup01_Geo_TIBURON_frontGroup01_Reflector_normalType04" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </Looks/Reflector_Normal_Type_04> (
+                                    bindMaterialAs = "weakerThanDescendants"
+                                )
+                            }
+
+                            over "TIBURON_frontGroup01_Geo_TIBURON_frontGroup01_Reflector_normalType041" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </Looks/Reflector_Normal_Type_04> (
+                                    bindMaterialAs = "weakerThanDescendants"
+                                )
+                            }
+
+                            over "TIBURON_frontGroup01_Geo_TIBURON_frontGroup01_Glass_orange_normalType02" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </Looks/Glass_Orange_Normal_Type_02> (
+                                    bindMaterialAs = "weakerThanDescendants"
+                                )
+                            }
+
+                            over "TIBURON_frontGroup01_Geo_TIBURON_frontGroup01_Metal" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </Looks/Chrome_Rough> (
+                                    bindMaterialAs = "weakerThanDescendants"
+                                )
+                            }
+
+                            over "TIBURON_frontGroup01_Geo_TIBURON_frontGroup01_Glass_colorless_normalType04" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </Looks/Glass_Clear_Normal_Type_04> (
+                                    bindMaterialAs = "weakerThanDescendants"
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
+            over "mesh" (
+                active = false
+            )
+            {
+            }
+
+            def Xform "frontGr01_01" (
+                references = @./TIBURON_frontGroup01.usd@
+            )
+            {
+                double3 xformOp:rotateXYZ = (0, 0, 0)
+                double3 xformOp:scale = (1.05, 1, 1)
+                double3 xformOp:translate = (-0.101, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+
+                over "XForms"
+                {
+                    float3 xformOp:rotateXYZ = (90, 0, 0)
+                    float3 xformOp:scale = (1, 1, -1)
+
+                    over "World"
+                    {
+                        over "TIBURON_frontGroup01"
+                        {
+                            over "TIBURON_frontGroup01_Glass_orange_normalType28_TIBURON_frontGroup01_Geo" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </Looks/Glass_Orange_Normal_Type_28> (
+                                    bindMaterialAs = "weakerThanDescendants"
+                                )
+                            }
+
+                            over "TIBURON_frontGroup01_Geo_TIBURON_frontGroup01_Plastic_black" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </Looks/Plastic_Black> (
+                                    bindMaterialAs = "weakerThanDescendants"
+                                )
+                            }
+
+                            over "TIBURON_frontGroup01_Geo_TIBURON_frontGroup01_Reflector_normalType04" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </Looks/Reflector_Normal_Type_04> (
+                                    bindMaterialAs = "weakerThanDescendants"
+                                )
+                            }
+
+                            over "TIBURON_frontGroup01_Geo_TIBURON_frontGroup01_Reflector_normalType041" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </Looks/Reflector_Normal_Type_04> (
+                                    bindMaterialAs = "weakerThanDescendants"
+                                )
+                            }
+
+                            over "TIBURON_frontGroup01_Geo_TIBURON_frontGroup01_Glass_orange_normalType02" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </Looks/Glass_Orange_Normal_Type_02> (
+                                    bindMaterialAs = "weakerThanDescendants"
+                                )
+                            }
+
+                            over "TIBURON_frontGroup01_Geo_TIBURON_frontGroup01_Metal" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </Looks/Chrome_Rough> (
+                                    bindMaterialAs = "weakerThanDescendants"
+                                )
+                            }
+
+                            over "TIBURON_frontGroup01_Geo_TIBURON_frontGroup01_Glass_colorless_normalType04" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </Looks/Glass_Clear_Normal_Type_04> (
+                                    bindMaterialAs = "weakerThanDescendants"
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
+            def SphereLight "SphereLight" (
                 prepend apiSchemas = ["ShapingAPI"]
             )
             {
-                float3[] extent = [(-50, -50, -50), (50, 50, 50)]
-                color3f inputs:color = (1, 0.3243243, 0)
-                float inputs:intensity = 10
-                float inputs:radius = 0.01
+                float3[] extent = [(-500, -500, -500), (500, 500, 500)]
+                float inputs:exposure = 12
+                float inputs:intensity = 1
+                float inputs:radius = 0.015
                 float inputs:shaping:cone:angle = 180
-                float inputs:shaping:cone:softness = 0.2
+                float inputs:shaping:cone:softness
                 float inputs:shaping:focus
                 color3f inputs:shaping:focusTint
                 asset inputs:shaping:ies:file
-                bool visibleInPrimaryRay = 1
+                custom int omni:rtx:usdluxVersion = 2505
                 double3 xformOp:rotateXYZ = (90, 0, 90)
                 double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (-1.9309023843572959, -0.6208943117111403, 0.7084147026512397)
+                double3 xformOp:translate = (1.8299021168571095, -0.6293141267899172, 0.5162756206064656)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
             }
 
-            def SphereLight "Small_Light_02" (
+            def SphereLight "SphereLight_01" (
                 prepend apiSchemas = ["ShapingAPI"]
             )
             {
-                float3[] extent = [(-50, -50, -50), (50, 50, 50)]
-                color3f inputs:color = (1, 0.3243243, 0)
-                float inputs:intensity = 10
-                float inputs:radius = 0.01
+                float3[] extent = [(-500, -500, -500), (500, 500, 500)]
+                float inputs:exposure = 12
+                float inputs:intensity = 1
+                float inputs:radius = 0.015
                 float inputs:shaping:cone:angle = 180
-                float inputs:shaping:cone:softness = 0.2
+                float inputs:shaping:cone:softness
                 float inputs:shaping:focus
                 color3f inputs:shaping:focusTint
                 asset inputs:shaping:ies:file
-                bool visibleInPrimaryRay = 1
+                custom int omni:rtx:usdluxVersion = 2505
                 double3 xformOp:rotateXYZ = (90, 0, 90)
                 double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (-1.9023178931248594, -0.6892734995811907, 0.6938401918561965)
+                double3 xformOp:translate = (1.8299021168571095, 0.62931, 0.5162756206064656)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
             }
 
-            def SphereLight "Small_Light_03" (
+            def SphereLight "SphereLight_02" (
                 prepend apiSchemas = ["ShapingAPI"]
             )
             {
-                float3[] extent = [(-50, -50, -50), (50, 50, 50)]
-                color3f inputs:color = (1, 0.3243243, 0)
-                float inputs:intensity = 10
-                float inputs:radius = 0.01
+                float3[] extent = [(-500, -500, -500), (500, 500, 500)]
+                color3f inputs:color = (0.9875, 0.79294777, 0.6337687)
+                float inputs:exposure = 10
+                float inputs:intensity = 1
+                float inputs:radius = 0.015
                 float inputs:shaping:cone:angle = 180
-                float inputs:shaping:cone:softness = 0.2
+                float inputs:shaping:cone:softness
                 float inputs:shaping:focus
                 color3f inputs:shaping:focusTint
                 asset inputs:shaping:ies:file
-                bool visibleInPrimaryRay = 1
+                custom int omni:rtx:usdluxVersion = 2505
                 double3 xformOp:rotateXYZ = (90, 0, 90)
                 double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (-1.8435866748196759, -0.7454163766684587, 0.6617223113225563)
+                double3 xformOp:translate = (1.959986855057243, -0.5783014166352989, 0.1838606988302588)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
             }
 
-            def SphereLight "Big_Light_01" (
+            def SphereLight "SphereLight_03" (
                 prepend apiSchemas = ["ShapingAPI"]
             )
             {
-                float3[] extent = [(-50, -50, -50), (50, 50, 50)]
-                color3f inputs:color = (1, 0.3243243, 0)
-                float inputs:intensity = 20
-                float inputs:radius = 0.02
+                float3[] extent = [(-500, -500, -500), (500, 500, 500)]
+                color3f inputs:color = (0.9875, 0.79294777, 0.6337687)
+                float inputs:exposure = 10
+                float inputs:intensity = 1
+                float inputs:radius = 0.015
                 float inputs:shaping:cone:angle = 180
-                float inputs:shaping:cone:softness = 0.2
+                float inputs:shaping:cone:softness
                 float inputs:shaping:focus
                 color3f inputs:shaping:focusTint
                 asset inputs:shaping:ies:file
-                bool visibleInPrimaryRay = 1
+                custom int omni:rtx:usdluxVersion = 2505
                 double3 xformOp:rotateXYZ = (90, 0, 90)
                 double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (-1.98087994305763, -0.6333141734629635, 0.5687175580031649)
+                double3 xformOp:translate = (1.959986855057243, 0.5783, 0.1838606988302588)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+
+            def OmniGraph "TIBURON_fogs01"
+            {
+                token evaluationMode = "Automatic"
+                token evaluator:type = "component"
+                token fabricCacheBacking = "Shared"
+                int2 fileFormatVersion = (1, 9)
+                token pipelineStage = "pipelineStageSimulation"
+
+                def OmniGraphNode "keyboard_input" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom token inputs:keyString = "1"
+                    token node:type = "lightspeed.trex.logic.KeyboardInput"
+                    int node:typeVersion = 1
+                    custom bool outputs:isPressed
+                    custom bool outputs:wasClicked
+                    custom bool outputs:wasJustPressed
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (159, 333)
+                }
+
+                def OmniGraphNode "toggle" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom bool inputs:defaultState
+                    custom bool inputs:triggerToggle
+                    prepend bool inputs:triggerToggle.connect = </RootNode/meshes/mesh_296E1A71EC505F5C/TIBURON_fogs01/keyboard_input.outputs:wasClicked>
+                    token node:type = "lightspeed.trex.logic.Toggle"
+                    int node:typeVersion = 1
+                    custom bool outputs:isOn
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (194, 528)
+                }
+
+                def OmniGraphNode "light_override" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom float3 inputs:colorTint
+                    custom float inputs:coneAngleMultiplier
+                    custom float inputs:coneSoftnessOffset
+                    custom bool inputs:enabled
+                    prepend bool inputs:enabled.connect = </RootNode/meshes/mesh_296E1A71EC505F5C/TIBURON_fogs01/toggle.outputs:isOn>
+                    custom float inputs:exposureOffset
+                    custom float inputs:focusOffset
+                    custom float inputs:intensityMultiplier
+                    custom float inputs:sizeMultiplier
+                    custom rel inputs:target = </RootNode/meshes/mesh_296E1A71EC505F5C/SphereLight> (
+                        customData = {
+                            dictionary omni = {
+                                dictionary graph = {
+                                    string relType = "target"
+                                }
+                            }
+                        }
+                    )
+                    custom float inputs:volumetricMultiplier
+                    token node:type = "lightspeed.trex.logic.LightOverride"
+                    int node:typeVersion = 1
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (513, 399)
+                }
+
+                def OmniGraphNode "light_override_01" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom float3 inputs:colorTint
+                    custom float inputs:coneAngleMultiplier
+                    custom float inputs:coneSoftnessOffset
+                    custom bool inputs:enabled
+                    prepend bool inputs:enabled.connect = </RootNode/meshes/mesh_296E1A71EC505F5C/TIBURON_fogs01/toggle.outputs:isOn>
+                    custom float inputs:exposureOffset
+                    custom float inputs:focusOffset
+                    custom float inputs:intensityMultiplier
+                    custom float inputs:sizeMultiplier
+                    custom rel inputs:target = </RootNode/meshes/mesh_296E1A71EC505F5C/SphereLight_01> (
+                        customData = {
+                            dictionary omni = {
+                                dictionary graph = {
+                                    string relType = "target"
+                                }
+                            }
+                        }
+                    )
+                    custom float inputs:volumetricMultiplier
+                    token node:type = "lightspeed.trex.logic.LightOverride"
+                    int node:typeVersion = 1
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (553, 439)
+                }
+
+                def OmniGraphNode "light_override_02" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom float3 inputs:colorTint
+                    custom float inputs:coneAngleMultiplier
+                    custom float inputs:coneSoftnessOffset
+                    custom bool inputs:enabled
+                    prepend bool inputs:enabled.connect = </RootNode/meshes/mesh_296E1A71EC505F5C/TIBURON_fogs01/toggle.outputs:isOn>
+                    custom float inputs:exposureOffset
+                    custom float inputs:focusOffset
+                    custom float inputs:intensityMultiplier
+                    custom float inputs:sizeMultiplier
+                    custom rel inputs:target = </RootNode/meshes/mesh_296E1A71EC505F5C/SphereLight_02> (
+                        customData = {
+                            dictionary omni = {
+                                dictionary graph = {
+                                    string relType = "target"
+                                }
+                            }
+                        }
+                    )
+                    custom float inputs:volumetricMultiplier
+                    token node:type = "lightspeed.trex.logic.LightOverride"
+                    int node:typeVersion = 1
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (593, 479)
+                }
+
+                def OmniGraphNode "light_override_03" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom float3 inputs:colorTint
+                    custom float inputs:coneAngleMultiplier
+                    custom float inputs:coneSoftnessOffset
+                    custom bool inputs:enabled
+                    prepend bool inputs:enabled.connect = </RootNode/meshes/mesh_296E1A71EC505F5C/TIBURON_fogs01/toggle.outputs:isOn>
+                    custom float inputs:exposureOffset
+                    custom float inputs:focusOffset
+                    custom float inputs:intensityMultiplier
+                    custom float inputs:sizeMultiplier
+                    custom rel inputs:target = </RootNode/meshes/mesh_296E1A71EC505F5C/SphereLight_03> (
+                        customData = {
+                            dictionary omni = {
+                                dictionary graph = {
+                                    string relType = "target"
+                                }
+                            }
+                        }
+                    )
+                    custom float inputs:volumetricMultiplier
+                    token node:type = "lightspeed.trex.logic.LightOverride"
+                    int node:typeVersion = 1
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (633, 519)
+                }
+            }
+
+            def SphereLight "SphereLight_04" (
+                prepend apiSchemas = ["ShapingAPI"]
+            )
+            {
+                float3[] extent = [(-500, -500, -500), (500, 500, 500)]
+                float inputs:exposure = 10
+                float inputs:intensity = 1
+                float inputs:radius = 0.015
+                float inputs:shaping:cone:angle = 180
+                float inputs:shaping:cone:softness
+                float inputs:shaping:focus
+                color3f inputs:shaping:focusTint
+                asset inputs:shaping:ies:file
+                custom int omni:rtx:usdluxVersion = 2505
+                double3 xformOp:rotateXYZ = (90, 0, 90)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (1.878069310752704, -0.5068374714317754, 0.4934332586358158)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+
+            def SphereLight "SphereLight_05" (
+                prepend apiSchemas = ["ShapingAPI"]
+            )
+            {
+                float3[] extent = [(-500, -500, -500), (500, 500, 500)]
+                float inputs:exposure = 10
+                float inputs:intensity = 1
+                float inputs:radius = 0.015
+                float inputs:shaping:cone:angle = 180
+                float inputs:shaping:cone:softness
+                float inputs:shaping:focus
+                color3f inputs:shaping:focusTint
+                asset inputs:shaping:ies:file
+                custom int omni:rtx:usdluxVersion = 2505
+                double3 xformOp:rotateXYZ = (90, 0, 90)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (1.878069310752704, 0.50684, 0.4934332586358158)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
             }
         }
 
-        over "mesh_352822BC384C15E8"
+        over "mesh_F5CB781C5031A6BC"
         {
-            custom int preserveOriginalDrawCall = 1
-
-            def SphereLight "Small_Light_01" (
-                prepend apiSchemas = ["ShapingAPI"]
+            over "mesh" (
+                active = false
             )
             {
-                float3[] extent = [(-50, -50, -50), (50, 50, 50)]
-                color3f inputs:color = (1, 0.3243243, 0)
-                float inputs:intensity = 10
-                float inputs:radius = 0.01
-                float inputs:shaping:cone:angle = 180
-                float inputs:shaping:cone:softness = 0.2
-                float inputs:shaping:focus
-                color3f inputs:shaping:focusTint
-                asset inputs:shaping:ies:file
-                bool visibleInPrimaryRay = 1
-                double3 xformOp:rotateXYZ = (90, 0, 90)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (-1.9309023843572959, 0.62089, 0.7084147026512397)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
-            }
-
-            def SphereLight "Small_Light_02" (
-                prepend apiSchemas = ["ShapingAPI"]
-            )
-            {
-                float3[] extent = [(-50, -50, -50), (50, 50, 50)]
-                color3f inputs:color = (1, 0.3243243, 0)
-                float inputs:intensity = 10
-                float inputs:radius = 0.01
-                float inputs:shaping:cone:angle = 180
-                float inputs:shaping:cone:softness = 0.2
-                float inputs:shaping:focus
-                color3f inputs:shaping:focusTint
-                asset inputs:shaping:ies:file
-                bool visibleInPrimaryRay = 1
-                double3 xformOp:rotateXYZ = (90, 0, 90)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (-1.9023178931248594, 0.68927, 0.6938401918561965)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
-            }
-
-            def SphereLight "Small_Light_03" (
-                prepend apiSchemas = ["ShapingAPI"]
-            )
-            {
-                float3[] extent = [(-50, -50, -50), (50, 50, 50)]
-                color3f inputs:color = (1, 0.3243243, 0)
-                float inputs:intensity = 10
-                float inputs:radius = 0.01
-                float inputs:shaping:cone:angle = 180
-                float inputs:shaping:cone:softness = 0.2
-                float inputs:shaping:focus
-                color3f inputs:shaping:focusTint
-                asset inputs:shaping:ies:file
-                bool visibleInPrimaryRay = 1
-                double3 xformOp:rotateXYZ = (90, 0, 90)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (-1.8435866748196759, 0.74542, 0.6617223113225563)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
-            }
-
-            def SphereLight "Big_Light_01" (
-                prepend apiSchemas = ["ShapingAPI"]
-            )
-            {
-                float3[] extent = [(-50, -50, -50), (50, 50, 50)]
-                color3f inputs:color = (1, 0.3243243, 0)
-                float inputs:intensity = 20
-                float inputs:radius = 0.02
-                float inputs:shaping:cone:angle = 180
-                float inputs:shaping:cone:softness = 0.2
-                float inputs:shaping:focus
-                color3f inputs:shaping:focusTint
-                asset inputs:shaping:ies:file
-                bool visibleInPrimaryRay = 1
-                double3 xformOp:rotateXYZ = (90, 0, 90)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (-1.98087994305763, 0.63331, 0.5687175580031649)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
             }
         }
 
-        over "mesh_2CCA7D3F53A66176"
+        over "mesh_347C837E9F550156"
         {
-            custom int preserveOriginalDrawCall = 1
-
-            def SphereLight "Light_01" (
-                prepend apiSchemas = ["ShapingAPI"]
+            over "mesh" (
+                active = false
             )
             {
-                float3[] extent = [(-50, -50, -50), (50, 50, 50)]
-                float inputs:intensity = 800
-                float inputs:radius = 0.02
-                float inputs:shaping:cone:angle = 180
-                float inputs:shaping:cone:softness
-                float inputs:shaping:focus
-                color3f inputs:shaping:focusTint
-                asset inputs:shaping:ies:file
-                bool visibleInPrimaryRay = 1
-                double3 xformOp:rotateXYZ = (90, 0, 90)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (1.9243185041055968, -0.4816016214157117, 0.5118828025503871)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
-            }
-
-            def SphereLight "Light_02" (
-                prepend apiSchemas = ["ShapingAPI"]
-            )
-            {
-                float3[] extent = [(-50, -50, -50), (50, 50, 50)]
-                float inputs:intensity = 800
-                float inputs:radius = 0.02
-                float inputs:shaping:cone:angle = 180
-                float inputs:shaping:cone:softness
-                float inputs:shaping:focus
-                color3f inputs:shaping:focusTint
-                asset inputs:shaping:ies:file
-                bool visibleInPrimaryRay = 1
-                double3 xformOp:rotateXYZ = (90, 0, 90)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (1.9243185041055955, -0.4816016214157113, 0.48084593347215276)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
-            }
-
-            def SphereLight "Light_03" (
-                prepend apiSchemas = ["ShapingAPI"]
-            )
-            {
-                float3[] extent = [(-50, -50, -50), (50, 50, 50)]
-                float inputs:intensity = 800
-                float inputs:radius = 0.02
-                float inputs:shaping:cone:angle = 180
-                float inputs:shaping:cone:softness
-                float inputs:shaping:focus
-                color3f inputs:shaping:focusTint
-                asset inputs:shaping:ies:file
-                bool visibleInPrimaryRay = 1
-                double3 xformOp:rotateXYZ = (90, 0, 90)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (1.850355185238711, -0.6108485668049215, 0.5037955181891051)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
             }
         }
 
         over "mesh_2104CD20167E36DC"
         {
-            custom int preserveOriginalDrawCall = 1
-
-            def SphereLight "Light_01" (
-                prepend apiSchemas = ["ShapingAPI"]
+            over "mesh" (
+                active = false
             )
             {
-                float3[] extent = [(-50, -50, -50), (50, 50, 50)]
-                float inputs:intensity = 800
-                float inputs:radius = 0.02
-                float inputs:shaping:cone:angle = 180
-                float inputs:shaping:cone:softness
-                float inputs:shaping:focus
-                color3f inputs:shaping:focusTint
-                asset inputs:shaping:ies:file
-                bool visibleInPrimaryRay = 1
-                double3 xformOp:rotateXYZ = (90, 0, 90)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (1.9243185041055968, 0.4816, 0.5118828025503871)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
-            }
-
-            def SphereLight "Light_02" (
-                prepend apiSchemas = ["ShapingAPI"]
-            )
-            {
-                float3[] extent = [(-50, -50, -50), (50, 50, 50)]
-                float inputs:intensity = 800
-                float inputs:radius = 0.02
-                float inputs:shaping:cone:angle = 180
-                float inputs:shaping:cone:softness
-                float inputs:shaping:focus
-                color3f inputs:shaping:focusTint
-                asset inputs:shaping:ies:file
-                bool visibleInPrimaryRay = 1
-                double3 xformOp:rotateXYZ = (90, 0, 90)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (1.9243185041055955, 0.4816, 0.48084593347215276)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
-            }
-
-            def SphereLight "Light_03" (
-                prepend apiSchemas = ["ShapingAPI"]
-            )
-            {
-                float3[] extent = [(-50, -50, -50), (50, 50, 50)]
-                float inputs:intensity = 800
-                float inputs:radius = 0.02
-                float inputs:shaping:cone:angle = 180
-                float inputs:shaping:cone:softness
-                float inputs:shaping:focus
-                color3f inputs:shaping:focusTint
-                asset inputs:shaping:ies:file
-                bool visibleInPrimaryRay = 1
-                double3 xformOp:rotateXYZ = (90, 0, 90)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (1.850355185238711, 0.61085, 0.5037955181891051)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
             }
         }
 
-        over "mesh_A925727E2B68EAA9"
+        over "mesh_482BA54F865358EB"
         {
-            custom int preserveOriginalDrawCall = 1
+            over "mesh" (
+                active = false
+            )
+            {
+            }
+        }
 
-            def SphereLight "Big_Light" (
+        over "mesh_9B4EF7C02B0920A6"
+        {
+            over "mesh" (
+                active = false
+            )
+            {
+            }
+        }
+
+        over "mesh_2CCA7D3F53A66176"
+        {
+            over "mesh" (
+                active = false
+            )
+            {
+            }
+        }
+
+        over "mesh_BEEBDF01519EDCDB"
+        {
+            over "mesh" (
+                active = false
+            )
+            {
+            }
+        }
+
+        over "mesh_60E0F0003022B08C"
+        {
+            def Xform "frontGr02" (
+                references = @./TIBURON_frontGroup02.usd@
+            )
+            {
+                double3 xformOp:rotateXYZ = (0, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+
+                over "XForms"
+                {
+                    float3 xformOp:rotateXYZ = (90, 0, 0)
+                    float3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (-0.018, 0, 0)
+
+                    over "World"
+                    {
+                        over "TIBURON_frontGroup02"
+                        {
+                            over "TIBURON_frontGroup02_Plastic_black_TIBURON_frontGroup02_Geo" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </Looks/Plastic_Black> (
+                                    bindMaterialAs = "weakerThanDescendants"
+                                )
+                            }
+
+                            over "TIBURON_frontGroup02_Geo_TIBURON_frontGroup02_Reflector" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </Looks/Reflector_Chrome> (
+                                    bindMaterialAs = "weakerThanDescendants"
+                                )
+                            }
+
+                            over "TIBURON_frontGroup02_Geo_TIBURON_frontGroup02_Glass_colorless_normalType04" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </Looks/Glass_Clear_Normal_Type_04> (
+                                    bindMaterialAs = "weakerThanDescendants"
+                                )
+                            }
+
+                            over "TIBURON_frontGroup02_Geo_TIBURON_frontGroup02_Metal" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </Looks/Chrome_Rough> (
+                                    bindMaterialAs = "weakerThanDescendants"
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
+            over "mesh" (
+                active = false
+            )
+            {
+            }
+
+            def Xform "frontGr02_01" (
+                references = @./TIBURON_frontGroup02.usd@
+            )
+            {
+                double3 xformOp:rotateXYZ = (0, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+
+                over "XForms"
+                {
+                    float3 xformOp:rotateXYZ = (90, 0, 0)
+                    float3 xformOp:scale = (1, 1, -1)
+                    double3 xformOp:translate = (-0.018, 0, 0)
+
+                    over "World"
+                    {
+                        over "TIBURON_frontGroup02"
+                        {
+                            over "TIBURON_frontGroup02_Plastic_black_TIBURON_frontGroup02_Geo" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </Looks/Plastic_Black> (
+                                    bindMaterialAs = "weakerThanDescendants"
+                                )
+                            }
+
+                            over "TIBURON_frontGroup02_Geo_TIBURON_frontGroup02_Reflector" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </Looks/Reflector_Chrome> (
+                                    bindMaterialAs = "weakerThanDescendants"
+                                )
+                            }
+
+                            over "TIBURON_frontGroup02_Geo_TIBURON_frontGroup02_Glass_colorless_normalType04" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </Looks/Glass_Clear_Normal_Type_04> (
+                                    bindMaterialAs = "weakerThanDescendants"
+                                )
+                            }
+
+                            over "TIBURON_frontGroup02_Geo_TIBURON_frontGroup02_Metal" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </Looks/Chrome_Rough> (
+                                    bindMaterialAs = "weakerThanDescendants"
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
+            def Xform "frontGird01" (
+                references = @./TIBURON_misc01.usd@
+            )
+            {
+                double3 xformOp:rotateXYZ = (0, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+
+                over "XForms"
+                {
+                    float3 xformOp:rotateXYZ = (90, 0, 0)
+                    float3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, 0)
+
+                    over "World"
+                    {
+                        over "TIBURON_misc01"
+                        {
+                            over "TIBURON_misc01_hullMiscs01_Geo" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </Looks/Plastic_Black_Glossy> (
+                                    bindMaterialAs = "weakerThanDescendants"
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        over "mesh_18497162C1BF082F"
+        {
+            over "mesh" (
+                active = false
+            )
+            {
+            }
+        }
+
+        over "mesh_58D30C2FDB6FFA4F"
+        {
+            def Xform "rearGr01" (
+                references = @./TIBURON_rearGroup01.usd@
+            )
+            {
+                double3 xformOp:rotateXYZ = (0, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+
+                over "XForms"
+                {
+                    float3 xformOp:rotateXYZ = (90, 0, 0)
+                    float3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (-0.002, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+
+                    over "World"
+                    {
+                        over "TIBURON_rearGroup01"
+                        {
+                            over "TIBURON_rearGroup01_Glass_red_normalType28_TIBURON_rearGroup01_Geo" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </Looks/Glass_Red_Normal_Type_28> (
+                                    bindMaterialAs = "weakerThanDescendants"
+                                )
+                                custom bool remix_category:alpha_blend_to_cutout = 0
+                            }
+
+                            over "TIBURON_rearGroup01_Geo_TIBURON_rearGroup01_Glass_red_normalType02" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </Looks/Glass_Red_Normal_Type_02> (
+                                    bindMaterialAs = "weakerThanDescendants"
+                                )
+                                custom bool remix_category:alpha_blend_to_cutout = 0
+                            }
+
+                            over "TIBURON_rearGroup01_Geo_TIBURON_rearGroup01_Plastic_black" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </Looks/Plastic_Black> (
+                                    bindMaterialAs = "weakerThanDescendants"
+                                )
+                                custom bool remix_category:alpha_blend_to_cutout = 0
+                            }
+
+                            over "TIBURON_rearGroup01_Geo_TIBURON_rearGroup01_Reflector_normalType04" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </Looks/Reflector_Normal_Type_04> (
+                                    bindMaterialAs = "weakerThanDescendants"
+                                )
+                                custom bool remix_category:alpha_blend_to_cutout = 0
+                            }
+
+                            over "TIBURON_rearGroup01_Geo_TIBURON_rearGroup01_Glass_orange_normalType28" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </Looks/Glass_Orange_Normal_Type_28> (
+                                    bindMaterialAs = "weakerThanDescendants"
+                                )
+                                custom bool remix_category:alpha_blend_to_cutout = 0
+                            }
+
+                            over "TIBURON_rearGroup01_Geo_TIBURON_rearGroup01_Glass_red_normalType04" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </Looks/Glass_Red_Normal_Type_04> (
+                                    bindMaterialAs = "weakerThanDescendants"
+                                )
+                                custom bool remix_category:alpha_blend_to_cutout = 0
+                            }
+
+                            over "TIBURON_rearGroup01_Geo_TIBURON_rearGroup01_Metal" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </Looks/Chrome_Rough> (
+                                    bindMaterialAs = "weakerThanDescendants"
+                                )
+                                custom bool remix_category:alpha_blend_to_cutout = 0
+                            }
+
+                            over "TIBURON_rearGroup01_Geo_TIBURON_rearGroup01_Glass_colorless" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </Looks/Glass_Clear> (
+                                    bindMaterialAs = "weakerThanDescendants"
+                                )
+                                custom bool remix_category:alpha_blend_to_cutout = 0
+                            }
+                        }
+                    }
+                }
+            }
+
+            over "mesh" (
+                active = false
+            )
+            {
+            }
+
+            def Xform "rearGr01_01" (
+                references = @./TIBURON_rearGroup01.usd@
+            )
+            {
+                double3 xformOp:rotateXYZ = (0, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+
+                over "XForms"
+                {
+                    float3 xformOp:rotateXYZ = (90, 0, 0)
+                    float3 xformOp:scale = (1, 1, -1)
+                    double3 xformOp:translate = (-0.002, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+
+                    over "World"
+                    {
+                        over "TIBURON_rearGroup01"
+                        {
+                            over "TIBURON_rearGroup01_Glass_red_normalType28_TIBURON_rearGroup01_Geo" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </Looks/Glass_Red_Normal_Type_28> (
+                                    bindMaterialAs = "weakerThanDescendants"
+                                )
+                                custom bool remix_category:alpha_blend_to_cutout = 0
+                            }
+
+                            over "TIBURON_rearGroup01_Geo_TIBURON_rearGroup01_Glass_red_normalType02" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </Looks/Glass_Red_Normal_Type_02> (
+                                    bindMaterialAs = "weakerThanDescendants"
+                                )
+                                custom bool remix_category:alpha_blend_to_cutout = 0
+                            }
+
+                            over "TIBURON_rearGroup01_Geo_TIBURON_rearGroup01_Plastic_black" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </Looks/Plastic_Black> (
+                                    bindMaterialAs = "weakerThanDescendants"
+                                )
+                                custom bool remix_category:alpha_blend_to_cutout = 0
+                            }
+
+                            over "TIBURON_rearGroup01_Geo_TIBURON_rearGroup01_Reflector_normalType04" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </Looks/Reflector_Normal_Type_04> (
+                                    bindMaterialAs = "weakerThanDescendants"
+                                )
+                                custom bool remix_category:alpha_blend_to_cutout = 0
+                            }
+
+                            over "TIBURON_rearGroup01_Geo_TIBURON_rearGroup01_Glass_orange_normalType28" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </Looks/Glass_Orange_Normal_Type_28> (
+                                    bindMaterialAs = "weakerThanDescendants"
+                                )
+                                custom bool remix_category:alpha_blend_to_cutout = 0
+                            }
+
+                            over "TIBURON_rearGroup01_Geo_TIBURON_rearGroup01_Glass_red_normalType04" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </Looks/Glass_Red_Normal_Type_04> (
+                                    bindMaterialAs = "weakerThanDescendants"
+                                )
+                                custom bool remix_category:alpha_blend_to_cutout = 0
+                            }
+
+                            over "TIBURON_rearGroup01_Geo_TIBURON_rearGroup01_Metal" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </Looks/Chrome_Rough> (
+                                    bindMaterialAs = "weakerThanDescendants"
+                                )
+                                custom bool remix_category:alpha_blend_to_cutout = 0
+                            }
+
+                            over "TIBURON_rearGroup01_Geo_TIBURON_rearGroup01_Glass_colorless" (
+                                prepend apiSchemas = ["MaterialBindingAPI"]
+                            )
+                            {
+                                rel material:binding = </Looks/Glass_Clear> (
+                                    bindMaterialAs = "weakerThanDescendants"
+                                )
+                                custom bool remix_category:alpha_blend_to_cutout = 0
+                            }
+                        }
+                    }
+                }
+            }
+
+            def SphereLight "SphereLight" (
                 prepend apiSchemas = ["ShapingAPI"]
             )
             {
-                float3[] extent = [(-50, -50, -50), (50, 50, 50)]
-                color3f inputs:color = (1, 0, 0)
-                float inputs:intensity = 20
-                float inputs:radius = 0.02
+                float3[] extent = [(-500, -500, -500), (500, 500, 500)]
+                color3f inputs:color = (0.9916667, 0.35152364, 0.35152364)
+                float inputs:exposure = 7
+                float inputs:intensity = 1
+                float inputs:radius = 0.025
                 float inputs:shaping:cone:angle = 180
                 float inputs:shaping:cone:softness
                 float inputs:shaping:focus
                 color3f inputs:shaping:focusTint
                 asset inputs:shaping:ies:file
-                bool visibleInPrimaryRay = 1
+                custom int omni:rtx:usdluxVersion = 2505
                 double3 xformOp:rotateXYZ = (90, 0, 90)
                 double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (-1.9333585992962394, -0.6248788718712865, 0.6473112717363136)
+                double3 xformOp:translate = (-1.8874186688729022, -0.6309829010035779, 0.6469407085684783)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
             }
 
-            def SphereLight "Small_Light" (
+            def SphereLight "SphereLight_01" (
                 prepend apiSchemas = ["ShapingAPI"]
             )
             {
-                float3[] extent = [(-50, -50, -50), (50, 50, 50)]
-                color3f inputs:color = (1, 0, 0)
-                float inputs:intensity = 5
-                float inputs:radius = 0.01
+                float3[] extent = [(-500, -500, -500), (500, 500, 500)]
+                color3f inputs:color = (0.9916667, 0.35152364, 0.35152364)
+                float inputs:exposure = 7
+                float inputs:intensity = 1
+                float inputs:radius = 0.025
                 float inputs:shaping:cone:angle = 180
                 float inputs:shaping:cone:softness
                 float inputs:shaping:focus
                 color3f inputs:shaping:focusTint
                 asset inputs:shaping:ies:file
-                bool visibleInPrimaryRay = 1
+                custom int omni:rtx:usdluxVersion = 2505
                 double3 xformOp:rotateXYZ = (90, 0, 90)
                 double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (-2.01193641694105, -0.5532519876699649, 0.5591839179454534)
+                double3 xformOp:translate = (-1.8874186688729022, 0.63098, 0.6469407085684783)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            }
+
+            def OmniGraph "TIBURON_braking01"
+            {
+                token evaluationMode = "Automatic"
+                token evaluator:type = "component"
+                token fabricCacheBacking = "Shared"
+                int2 fileFormatVersion = (1, 9)
+                token pipelineStage = "pipelineStageSimulation"
+
+                def OmniGraphNode "light_override" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom float3 inputs:colorTint
+                    custom float inputs:coneAngleMultiplier
+                    custom float inputs:coneSoftnessOffset
+                    custom bool inputs:enabled
+                    custom float inputs:exposureOffset
+                    custom float inputs:focusOffset
+                    custom float inputs:intensityMultiplier
+                    prepend float inputs:intensityMultiplier.connect = </RootNode/meshes/mesh_58D30C2FDB6FFA4F/TIBURON_braking01/select.outputs:output>
+                    custom float inputs:sizeMultiplier
+                    custom rel inputs:target = </RootNode/meshes/mesh_58D30C2FDB6FFA4F/SphereLight> (
+                        customData = {
+                            dictionary omni = {
+                                dictionary graph = {
+                                    string relType = "target"
+                                }
+                            }
+                        }
+                    )
+                    custom float inputs:volumetricMultiplier
+                    token node:type = "lightspeed.trex.logic.LightOverride"
+                    int node:typeVersion = 1
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (652, 307)
+                }
+
+                def OmniGraphNode "keyboard_input" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom token inputs:keyString = "W"
+                    token node:type = "lightspeed.trex.logic.KeyboardInput"
+                    int node:typeVersion = 1
+                    custom bool outputs:isPressed
+                    custom bool outputs:wasClicked
+                    custom bool outputs:wasJustPressed
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (154, 329)
+                }
+
+                def OmniGraphNode "constant_number" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom float inputs:value = 1
+                    token node:type = "lightspeed.trex.logic.ConstFloat"
+                    int node:typeVersion = 1
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (39, 612)
+                }
+
+                def OmniGraphNode "constant_number_01" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom float inputs:value = 3
+                    token node:type = "lightspeed.trex.logic.ConstFloat"
+                    int node:typeVersion = 1
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (24, 693)
+                }
+
+                def OmniGraphNode "select" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom bool inputs:condition
+                    prepend bool inputs:condition.connect = </RootNode/meshes/mesh_58D30C2FDB6FFA4F/TIBURON_braking01/keyboard_input.outputs:isPressed>
+                    custom token inputs:inputA
+                    prepend token inputs:inputA.connect = </RootNode/meshes/mesh_58D30C2FDB6FFA4F/TIBURON_braking01/constant_number.inputs:value>
+                    custom token inputs:inputB (
+                        customData = {
+                            dictionary omni = {
+                                dictionary graph = {
+                                    float attrValue = 0
+                                    string resolvedType = "float"
+                                }
+                            }
+                        }
+                    )
+                    prepend token inputs:inputB.connect = </RootNode/meshes/mesh_58D30C2FDB6FFA4F/TIBURON_braking01/constant_number_01.inputs:value>
+                    token node:type = "lightspeed.trex.logic.Select"
+                    int node:typeVersion = 1
+                    custom token outputs:output
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (348, 534)
+                }
+
+                def OmniGraphNode "light_override_01" (
+                    prepend apiSchemas = ["NodeGraphNodeAPI"]
+                )
+                {
+                    custom float3 inputs:colorTint
+                    custom float inputs:coneAngleMultiplier
+                    custom float inputs:coneSoftnessOffset
+                    custom bool inputs:enabled
+                    custom float inputs:exposureOffset
+                    custom float inputs:focusOffset
+                    custom float inputs:intensityMultiplier
+                    prepend float inputs:intensityMultiplier.connect = </RootNode/meshes/mesh_58D30C2FDB6FFA4F/TIBURON_braking01/select.outputs:output>
+                    custom float inputs:sizeMultiplier
+                    custom rel inputs:target = </RootNode/meshes/mesh_58D30C2FDB6FFA4F/SphereLight_01> (
+                        customData = {
+                            dictionary omni = {
+                                dictionary graph = {
+                                    string relType = "target"
+                                }
+                            }
+                        }
+                    )
+                    custom float inputs:volumetricMultiplier
+                    token node:type = "lightspeed.trex.logic.LightOverride"
+                    int node:typeVersion = 1
+                    uniform token ui:nodegraph:node:expansionState = "open"
+                    uniform float2 ui:nodegraph:node:pos = (692, 347)
+                }
+            }
+        }
+
+        over "mesh_358EE8F63C50BEA0"
+        {
+            over "mesh" (
+                active = false
+            )
+            {
             }
         }
 
         over "mesh_DF57C687E0B030F0"
         {
-            custom int preserveOriginalDrawCall = 1
-
-            def SphereLight "Big_Light" (
-                prepend apiSchemas = ["ShapingAPI"]
+            over "mesh" (
+                active = false
             )
             {
-                float3[] extent = [(-50, -50, -50), (50, 50, 50)]
-                color3f inputs:color = (1, 0, 0)
-                float inputs:intensity = 20
-                float inputs:radius = 0.02
-                float inputs:shaping:cone:angle = 180
-                float inputs:shaping:cone:softness
-                float inputs:shaping:focus
-                color3f inputs:shaping:focusTint
-                asset inputs:shaping:ies:file
-                bool visibleInPrimaryRay = 1
-                double3 xformOp:rotateXYZ = (90, 0, 90)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (-1.9333585992962394, 0.62488, 0.6473112717363136)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
-            }
-
-            def SphereLight "Small_Light" (
-                prepend apiSchemas = ["ShapingAPI"]
-            )
-            {
-                float3[] extent = [(-50, -50, -50), (50, 50, 50)]
-                color3f inputs:color = (1, 0, 0)
-                float inputs:intensity = 5
-                float inputs:radius = 0.01
-                float inputs:shaping:cone:angle = 180
-                float inputs:shaping:cone:softness
-                float inputs:shaping:focus
-                color3f inputs:shaping:focusTint
-                asset inputs:shaping:ies:file
-                bool visibleInPrimaryRay = 1
-                double3 xformOp:rotateXYZ = (90, 0, 90)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (-2.01193641694105, 0.55325, 0.5591839179454534)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
             }
         }
 
-        over "mesh_DA937B3D75E2F366"
+        over "mesh_A925727E2B68EAA9"
         {
-            custom int preserveOriginalDrawCall = 1
-
-            def Xform "Small_bulb_01" (
-                references = @../00_Shared/bulb_type_01.usd@
+            over "mesh" (
+                active = false
             )
             {
-                double3 xformOp:rotateXYZ = (0, 0, 180)
-                double3 xformOp:scale = (0.5, 0.5, 0.5)
-                double3 xformOp:translate = (-2.031153821278849, -0.5161924697573568, 0.5543523850459877)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
-
-                over "Light"
-                {
-                    over "SphereLight"
-                    {
-                        float inputs:intensity = 5
-                    }
-                }
-            }
-
-            def Xform "Small_bulb_02" (
-                references = @../00_Shared/bulb_type_01.usd@
-            )
-            {
-                double3 xformOp:rotateXYZ = (0, 0, 195)
-                double3 xformOp:scale = (0.5, 0.5, 0.5)
-                double3 xformOp:translate = (-2.014358968667011, -0.5815061476906749, 0.5417876002564626)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
-
-                over "Light"
-                {
-                    over "SphereLight"
-                    {
-                        float inputs:intensity = 5
-                    }
-                }
-            }
-
-            def Xform "Small_bulb_03" (
-                references = @../00_Shared/bulb_type_01.usd@
-            )
-            {
-                double3 xformOp:rotateXYZ = (0, 0, 195)
-                double3 xformOp:scale = (0.5, 0.5, 0.5)
-                double3 xformOp:translate = (-1.9846364862979158, -0.6428173821665268, 0.5434081477823227)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
-
-                over "Light"
-                {
-                    over "SphereLight"
-                    {
-                        float inputs:intensity = 5
-                    }
-                }
-            }
-
-            def Xform "Small_bulb_04" (
-                references = @../00_Shared/bulb_type_01.usd@
-            )
-            {
-                double3 xformOp:rotateXYZ = (0, 0, 195)
-                double3 xformOp:scale = (0.5, 0.5, 0.5)
-                double3 xformOp:translate = (-1.9612444563829285, -0.6951116289612855, 0.5499171488551937)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
-
-                over "Light"
-                {
-                    over "SphereLight"
-                    {
-                        float inputs:intensity = 5
-                    }
-                }
-            }
-
-            def Xform "Big_bulb_01" (
-                references = @../00_Shared/bulb_type_01.usd@
-            )
-            {
-                double3 xformOp:rotateXYZ = (0, 0, 215)
-                double3 xformOp:scale = (0.5, 0.5, 0.5)
-                double3 xformOp:translate = (-1.9144592425122369, -0.7082642919760929, 0.6291562611837804)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
-
-                over "Light"
-                {
-                    over "SphereLight"
-                    {
-                        color3f inputs:color = (1, 0.46332043, 0)
-                        float inputs:intensity = 50
-                    }
-                }
-            }
-
-            def Xform "Big_bulb_02" (
-                references = @../00_Shared/bulb_type_01.usd@
-            )
-            {
-                double3 xformOp:rotateXYZ = (0, 0, 200)
-                double3 xformOp:scale = (0.5, 0.5, 0.5)
-                double3 xformOp:translate = (-1.9845857812721874, -0.5973070291523754, 0.6452005423681371)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
-
-                over "Light"
-                {
-                    over "SphereLight"
-                    {
-                        color3f inputs:color = (1, 0.7181467, 0)
-                        float inputs:intensity = 300
-                    }
-                }
-            }
-        }
-
-        over "mesh_64DEBC096B9BE157"
-        {
-            custom int preserveOriginalDrawCall = 1
-
-            def Xform "Small_bulb_01" (
-                references = @../00_Shared/bulb_type_01.usd@
-            )
-            {
-                double3 xformOp:rotateXYZ = (0, 0, 180)
-                double3 xformOp:scale = (0.5, 0.5, 0.5)
-                double3 xformOp:translate = (-2.031153821278849, 0.51619, 0.5543523850459877)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
-
-                over "Light"
-                {
-                    over "SphereLight"
-                    {
-                        float inputs:intensity = 5
-                    }
-                }
-            }
-
-            def Xform "Small_bulb_02" (
-                references = @../00_Shared/bulb_type_01.usd@
-            )
-            {
-                double3 xformOp:rotateXYZ = (0, 0, 195)
-                double3 xformOp:scale = (0.5, 0.5, 0.5)
-                double3 xformOp:translate = (-2.014358968667011, 0.58151, 0.5417876002564626)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
-
-                over "Light"
-                {
-                    over "SphereLight"
-                    {
-                        float inputs:intensity = 5
-                    }
-                }
-            }
-
-            def Xform "Small_bulb_03" (
-                references = @../00_Shared/bulb_type_01.usd@
-            )
-            {
-                double3 xformOp:rotateXYZ = (0, 0, 195)
-                double3 xformOp:scale = (0.5, 0.5, 0.5)
-                double3 xformOp:translate = (-1.9846364862979158, 0.64282, 0.5434081477823227)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
-
-                over "Light"
-                {
-                    over "SphereLight"
-                    {
-                        float inputs:intensity = 5
-                    }
-                }
-            }
-
-            def Xform "Small_bulb_04" (
-                references = @../00_Shared/bulb_type_01.usd@
-            )
-            {
-                double3 xformOp:rotateXYZ = (0, 0, 195)
-                double3 xformOp:scale = (0.5, 0.5, 0.5)
-                double3 xformOp:translate = (-1.9612444563829285, 0.69511, 0.5499171488551937)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
-
-                over "Light"
-                {
-                    over "SphereLight"
-                    {
-                        float inputs:intensity = 5
-                    }
-                }
-            }
-
-            def Xform "Big_bulb_01" (
-                references = @../00_Shared/bulb_type_01.usd@
-            )
-            {
-                double3 xformOp:rotateXYZ = (0, 0, 215)
-                double3 xformOp:scale = (0.5, 0.5, 0.5)
-                double3 xformOp:translate = (-1.9144592425122369, 0.70826, 0.6291562611837804)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
-
-                over "Light"
-                {
-                    over "SphereLight"
-                    {
-                        color3f inputs:color = (1, 0.46332043, 0)
-                        float inputs:intensity = 50
-                    }
-                }
-            }
-
-            def Xform "Big_bulb_02" (
-                references = @../00_Shared/bulb_type_01.usd@
-            )
-            {
-                double3 xformOp:rotateXYZ = (0, 0, 200)
-                double3 xformOp:scale = (0.5, 0.5, 0.5)
-                double3 xformOp:translate = (-1.9845857812721874, 0.59731, 0.6452005423681371)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
-
-                over "Light"
-                {
-                    over "SphereLight"
-                    {
-                        color3f inputs:color = (1, 0.7181467, 0)
-                        float inputs:intensity = 300
-                    }
-                }
-            }
-        }
-
-        over "mesh_A7EBE200B1552601"
-        {
-            custom int preserveOriginalDrawCall = 1
-
-            def SphereLight "Rear_Light_01" (
-                prepend apiSchemas = ["ShapingAPI"]
-            )
-            {
-                float3[] extent = [(-50, -50, -50), (50, 50, 50)]
-                color3f inputs:color = (1, 0.60231656, 0)
-                float inputs:intensity = 20
-                float inputs:radius = 0.03
-                float inputs:shaping:cone:angle = 180
-                float inputs:shaping:cone:softness = 0.2
-                float inputs:shaping:focus
-                color3f inputs:shaping:focusTint
-                asset inputs:shaping:ies:file
-                bool visibleInPrimaryRay = 1
-                double3 xformOp:rotateXYZ = (90, 0, 90)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (-1.9845965882542487, -0.6100536712052644, 0.6321045378607906)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
-            }
-
-            def SphereLight "Rear_Light_02" (
-                prepend apiSchemas = ["ShapingAPI"]
-            )
-            {
-                float3[] extent = [(-50, -50, -50), (50, 50, 50)]
-                color3f inputs:color = (1, 0.60231656, 0)
-                float inputs:intensity = 20
-                float inputs:radius = 0.03
-                float inputs:shaping:cone:angle = 180
-                float inputs:shaping:cone:softness = 0.2
-                float inputs:shaping:focus
-                color3f inputs:shaping:focusTint
-                asset inputs:shaping:ies:file
-                bool visibleInPrimaryRay = 1
-                double3 xformOp:rotateXYZ = (90, 0, 90)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (-1.9533825010736336, -0.6797418760819482, 0.5914955456670761)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
-            }
-        }
-
-        over "mesh_A2830DC6D6E38AFA"
-        {
-            custom int preserveOriginalDrawCall = 1
-
-            def SphereLight "Rear_Light_01" (
-                prepend apiSchemas = ["ShapingAPI"]
-            )
-            {
-                float3[] extent = [(-50, -50, -50), (50, 50, 50)]
-                color3f inputs:color = (1, 0.60231656, 0)
-                float inputs:intensity = 20
-                float inputs:radius = 0.03
-                float inputs:shaping:cone:angle = 180
-                float inputs:shaping:cone:softness = 0.2
-                float inputs:shaping:focus
-                color3f inputs:shaping:focusTint
-                asset inputs:shaping:ies:file
-                bool visibleInPrimaryRay = 1
-                double3 xformOp:rotateXYZ = (90, 0, 90)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (-1.9845965882542487, 0.61005, 0.6321045378607906)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
-            }
-
-            def SphereLight "Rear_Light_02" (
-                prepend apiSchemas = ["ShapingAPI"]
-            )
-            {
-                float3[] extent = [(-50, -50, -50), (50, 50, 50)]
-                color3f inputs:color = (1, 0.60231656, 0)
-                float inputs:intensity = 20
-                float inputs:radius = 0.03
-                float inputs:shaping:cone:angle = 180
-                float inputs:shaping:cone:softness = 0.2
-                float inputs:shaping:focus
-                color3f inputs:shaping:focusTint
-                asset inputs:shaping:ies:file
-                bool visibleInPrimaryRay = 1
-                double3 xformOp:rotateXYZ = (90, 0, 90)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (-1.9533825010736336, 0.67974, 0.5914955456670761)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
-            }
-        }
-
-        over "mesh_418605377431EE9F"
-        {
-            custom int preserveOriginalDrawCall = 1
-
-            def SphereLight "Light" (
-                prepend apiSchemas = ["ShapingAPI"]
-            )
-            {
-                float3[] extent = [(-50, -50, -50), (50, 50, 50)]
-                color3f inputs:color = (1, 0.41698837, 0)
-                float inputs:intensity = 20
-                float inputs:radius = 0.02
-                float inputs:shaping:cone:angle = 180
-                float inputs:shaping:cone:softness = 0.2
-                float inputs:shaping:focus
-                color3f inputs:shaping:focusTint
-                asset inputs:shaping:ies:file
-                bool visibleInPrimaryRay = 1
-                double3 xformOp:rotateXYZ = (90, 0, 90)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (-1.9875287688205958, -0.6474255547317398, 0.594744887628587)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
-            }
-        }
-
-        over "mesh_58400CE6D578FC83"
-        {
-            custom int preserveOriginalDrawCall = 1
-
-            def SphereLight "Light" (
-                prepend apiSchemas = ["ShapingAPI"]
-            )
-            {
-                float3[] extent = [(-50, -50, -50), (50, 50, 50)]
-                color3f inputs:color = (1, 0.41698837, 0)
-                float inputs:intensity = 20
-                float inputs:radius = 0.02
-                float inputs:shaping:cone:angle = 180
-                float inputs:shaping:cone:softness = 0.2
-                float inputs:shaping:focus
-                color3f inputs:shaping:focusTint
-                asset inputs:shaping:ies:file
-                bool visibleInPrimaryRay = 1
-                double3 xformOp:rotateXYZ = (90, 0, 90)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (-1.9875287688205958, 0.64743, 0.594744887628587)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
-            }
-        }
-
-        over "mesh_C055C8A06D11EBEF"
-        {
-            custom int preserveOriginalDrawCall = 1
-
-            def SphereLight "Light_01" (
-                prepend apiSchemas = ["ShapingAPI"]
-            )
-            {
-                float3[] extent = [(-50, -50, -50), (50, 50, 50)]
-                float inputs:intensity = 300
-                float inputs:radius = 0.02
-                float inputs:shaping:cone:angle = 180
-                float inputs:shaping:cone:softness
-                float inputs:shaping:focus
-                color3f inputs:shaping:focusTint
-                asset inputs:shaping:ies:file
-                bool visibleInPrimaryRay = 1
-                double3 xformOp:rotateXYZ = (90, 0, 90)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (1.9643397849038138, -0.46626015410026866, 0.5153561733667731)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
-            }
-
-            def SphereLight "Light_02" (
-                prepend apiSchemas = ["ShapingAPI"]
-            )
-            {
-                float3[] extent = [(-50, -50, -50), (50, 50, 50)]
-                float inputs:intensity = 300
-                float inputs:radius = 0.02
-                float inputs:shaping:cone:angle = 180
-                float inputs:shaping:cone:softness
-                float inputs:shaping:focus
-                color3f inputs:shaping:focusTint
-                asset inputs:shaping:ies:file
-                bool visibleInPrimaryRay = 1
-                double3 xformOp:rotateXYZ = (90, 0, 90)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (1.9120149894591236, -0.5880174407144523, 0.510513053992157)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
-            }
-
-            def SphereLight "Light_03" (
-                prepend apiSchemas = ["ShapingAPI"]
-            )
-            {
-                float3[] extent = [(-50, -50, -50), (50, 50, 50)]
-                color3f inputs:color = (1, 0.44015443, 0)
-                float inputs:intensity = 100
-                float inputs:radius = 0.02
-                float inputs:shaping:cone:angle = 180
-                float inputs:shaping:cone:softness
-                float inputs:shaping:focus
-                color3f inputs:shaping:focusTint
-                asset inputs:shaping:ies:file
-                bool visibleInPrimaryRay = 1
-                double3 xformOp:rotateXYZ = (90, 0, 90)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (1.8284178924872663, -0.7017765574560144, 0.5172313280076404)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
-            }
-        }
-
-        over "mesh_BE347F128A9C2040"
-        {
-            custom int preserveOriginalDrawCall = 1
-
-            def SphereLight "Light_01" (
-                prepend apiSchemas = ["ShapingAPI"]
-            )
-            {
-                float3[] extent = [(-50, -50, -50), (50, 50, 50)]
-                float inputs:intensity = 300
-                float inputs:radius = 0.02
-                float inputs:shaping:cone:angle = 180
-                float inputs:shaping:cone:softness
-                float inputs:shaping:focus
-                color3f inputs:shaping:focusTint
-                asset inputs:shaping:ies:file
-                bool visibleInPrimaryRay = 1
-                double3 xformOp:rotateXYZ = (90, 0, 90)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (1.9643397849038138, 0.46626, 0.5153561733667731)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
-            }
-
-            def SphereLight "Light_02" (
-                prepend apiSchemas = ["ShapingAPI"]
-            )
-            {
-                float3[] extent = [(-50, -50, -50), (50, 50, 50)]
-                float inputs:intensity = 300
-                float inputs:radius = 0.02
-                float inputs:shaping:cone:angle = 180
-                float inputs:shaping:cone:softness
-                float inputs:shaping:focus
-                color3f inputs:shaping:focusTint
-                asset inputs:shaping:ies:file
-                bool visibleInPrimaryRay = 1
-                double3 xformOp:rotateXYZ = (90, 0, 90)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (1.9120149894591236, 0.58802, 0.510513053992157)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
-            }
-
-            def SphereLight "Light_03" (
-                prepend apiSchemas = ["ShapingAPI"]
-            )
-            {
-                float3[] extent = [(-50, -50, -50), (50, 50, 50)]
-                color3f inputs:color = (1, 0.44015443, 0)
-                float inputs:intensity = 100
-                float inputs:radius = 0.02
-                float inputs:shaping:cone:angle = 180
-                float inputs:shaping:cone:softness
-                float inputs:shaping:focus
-                color3f inputs:shaping:focusTint
-                asset inputs:shaping:ies:file
-                bool visibleInPrimaryRay = 1
-                double3 xformOp:rotateXYZ = (90, 0, 90)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (1.8284178924872663, 0.70178, 0.5172313280076404)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
             }
         }
     }

@@ -114,9 +114,10 @@ over "RootNode"
             )
             {
                 float3[] extent = [(-50, -50, -50), (50, 50, 50)]
+                color3f inputs:color = (0.975, 0.89223415, 0.72033584)
                 float inputs:exposure = 9
                 float inputs:intensity = 1
-                float inputs:radius = 0.025
+                float inputs:radius = 0.028
                 float inputs:shaping:cone:angle = 180
                 float inputs:shaping:cone:softness
                 float inputs:shaping:focus
@@ -681,9 +682,10 @@ over "RootNode"
             )
             {
                 float3[] extent = [(-50, -50, -50), (50, 50, 50)]
+                color3f inputs:color = (0.975, 0.89223415, 0.72033584)
                 float inputs:exposure = 9
                 float inputs:intensity = 1
-                float inputs:radius = 0.025
+                float inputs:radius = 0.028
                 float inputs:shaping:cone:angle = 180
                 float inputs:shaping:cone:softness
                 float inputs:shaping:focus

@@ -9,10 +9,13 @@ over "RootNode"
     {
         over "mesh_E4C011F0319B0D81"
         {
+            custom int preserveOriginalDrawCall = 0
+
             def Xform "frontGr01" (
                 references = @./ACURA_frontGroup01.usd@
             )
             {
+                custom bool remix_category:alpha_blend_to_cutout = 1
                 double3 xformOp:rotateXYZ = (0, 0, 0)
                 double3 xformOp:scale = (1, 1, 1)
                 double3 xformOp:translate = (0, 0, 0)
@@ -27,6 +30,8 @@ over "RootNode"
                     {
                         over "ACURA_frontGroup01"
                         {
+                            custom bool remix_category:alpha_blend_to_cutout = 1
+
                             over "ACURA_frontGroup01_Metal_ACURA_frontGroup01_Geo" (
                                 prepend apiSchemas = ["MaterialBindingAPI"]
                             )
@@ -34,6 +39,7 @@ over "RootNode"
                                 rel material:binding = </Looks/Chrome_Shiny> (
                                     bindMaterialAs = "weakerThanDescendants"
                                 )
+                                custom bool remix_category:alpha_blend_to_cutout = 1
                             }
 
                             over "ACURA_frontGroup01_Geo_ACURA_frontGroup01_Glass_orange_normalType02" (
@@ -43,6 +49,7 @@ over "RootNode"
                                 rel material:binding = </Looks/Glass_Orange_Normal_Type_02> (
                                     bindMaterialAs = "weakerThanDescendants"
                                 )
+                                custom bool remix_category:alpha_blend_to_cutout = 1
                             }
 
                             over "ACURA_frontGroup01_Geo_ACURA_frontGroup01_Glass_colorless" (
@@ -52,6 +59,7 @@ over "RootNode"
                                 rel material:binding = </Looks/Glass_Clear> (
                                     bindMaterialAs = "weakerThanDescendants"
                                 )
+                                custom bool remix_category:alpha_blend_to_cutout = 1
                             }
 
                             over "ACURA_frontGroup01_Geo_ACURA_frontGroup01_Reflector_normalType04" (
@@ -61,6 +69,7 @@ over "RootNode"
                                 rel material:binding = </Looks/Reflector_Normal_Type_04> (
                                     bindMaterialAs = "weakerThanDescendants"
                                 )
+                                custom bool remix_category:alpha_blend_to_cutout = 1
                             }
                         }
                     }
@@ -98,6 +107,7 @@ over "RootNode"
                                 rel material:binding = </Looks/Chrome_Shiny> (
                                     bindMaterialAs = "weakerThanDescendants"
                                 )
+                                custom bool remix_category:alpha_blend_to_cutout = 1
                             }
 
                             over "ACURA_frontGroup01_Geo_ACURA_frontGroup01_Glass_orange_normalType02" (
@@ -107,6 +117,7 @@ over "RootNode"
                                 rel material:binding = </Looks/Glass_Orange_Normal_Type_02> (
                                     bindMaterialAs = "weakerThanDescendants"
                                 )
+                                custom bool remix_category:alpha_blend_to_cutout = 1
                             }
 
                             over "ACURA_frontGroup01_Geo_ACURA_frontGroup01_Glass_colorless" (
@@ -116,6 +127,7 @@ over "RootNode"
                                 rel material:binding = </Looks/Glass_Clear> (
                                     bindMaterialAs = "weakerThanDescendants"
                                 )
+                                custom bool remix_category:alpha_blend_to_cutout = 1
                             }
 
                             over "ACURA_frontGroup01_Geo_ACURA_frontGroup01_Reflector_normalType04" (
@@ -125,6 +137,7 @@ over "RootNode"
                                 rel material:binding = </Looks/Reflector_Normal_Type_04> (
                                     bindMaterialAs = "weakerThanDescendants"
                                 )
+                                custom bool remix_category:alpha_blend_to_cutout = 1
                             }
                         }
                     }
@@ -384,6 +397,7 @@ over "RootNode"
                                 rel material:binding = </Looks/Chrome_Shiny> (
                                     bindMaterialAs = "weakerThanDescendants"
                                 )
+                                custom bool remix_category:alpha_blend_to_cutout = 0
                             }
 
                             over "ACURA_rearGroup01_Geo_ACURA_rearGroup01_Glass_colorless_normalType04" (
@@ -393,6 +407,7 @@ over "RootNode"
                                 rel material:binding = </Looks/Glass_Clear_Normal_Type_04> (
                                     bindMaterialAs = "weakerThanDescendants"
                                 )
+                                custom bool remix_category:alpha_blend_to_cutout = 1
                             }
 
                             over "ACURA_rearGroup01_Geo_ACURA_rearGroup01_Reflector_normalType04" (
@@ -402,6 +417,7 @@ over "RootNode"
                                 rel material:binding = </Looks/Reflector_Normal_Type_04> (
                                     bindMaterialAs = "weakerThanDescendants"
                                 )
+                                custom bool remix_category:alpha_blend_to_cutout = 0
                             }
 
                             over "ACURA_rearGroup01_Geo_ACURA_rearGroup01_Glass_red_normalType04" (
@@ -411,6 +427,7 @@ over "RootNode"
                                 rel material:binding = </Looks/Glass_Red_Normal_Type_04> (
                                     bindMaterialAs = "weakerThanDescendants"
                                 )
+                                custom bool remix_category:alpha_blend_to_cutout = 1
                                 float3 xformOp:rotateXYZ = (0, 0, 0)
                                 float3 xformOp:scale = (1, 1, 1)
                                 double3 xformOp:translate = (0, 0, 0)
@@ -424,6 +441,7 @@ over "RootNode"
                                 rel material:binding = </Looks/Glass_Orange_Normal_Type_04> (
                                     bindMaterialAs = "weakerThanDescendants"
                                 )
+                                custom bool remix_category:alpha_blend_to_cutout = 1
                             }
                         }
                     }
@@ -461,6 +479,7 @@ over "RootNode"
                                 rel material:binding = </Looks/Chrome_Shiny> (
                                     bindMaterialAs = "weakerThanDescendants"
                                 )
+                                custom bool remix_category:alpha_blend_to_cutout = 0
                             }
 
                             over "ACURA_rearGroup01_Geo_ACURA_rearGroup01_Glass_colorless_normalType04" (
@@ -470,6 +489,7 @@ over "RootNode"
                                 rel material:binding = </Looks/Glass_Clear_Normal_Type_04> (
                                     bindMaterialAs = "weakerThanDescendants"
                                 )
+                                custom bool remix_category:alpha_blend_to_cutout = 1
                             }
 
                             over "ACURA_rearGroup01_Geo_ACURA_rearGroup01_Reflector_normalType04" (
@@ -479,6 +499,7 @@ over "RootNode"
                                 rel material:binding = </Looks/Reflector_Normal_Type_04> (
                                     bindMaterialAs = "weakerThanDescendants"
                                 )
+                                custom bool remix_category:alpha_blend_to_cutout = 0
                             }
 
                             over "ACURA_rearGroup01_Geo_ACURA_rearGroup01_Glass_red_normalType04" (
@@ -488,6 +509,7 @@ over "RootNode"
                                 rel material:binding = </Looks/Glass_Red_Normal_Type_04> (
                                     bindMaterialAs = "weakerThanDescendants"
                                 )
+                                custom bool remix_category:alpha_blend_to_cutout = 1
                             }
 
                             over "ACURA_rearGroup01_Geo_ACURA_rearGroup01_Glass_orange_normalType04" (
@@ -497,6 +519,7 @@ over "RootNode"
                                 rel material:binding = </Looks/Glass_Orange_Normal_Type_04> (
                                     bindMaterialAs = "weakerThanDescendants"
                                 )
+                                custom bool remix_category:alpha_blend_to_cutout = 1
                             }
                         }
                     }
@@ -755,6 +778,7 @@ over "RootNode"
                                 rel material:binding = </Looks/Reflector_Chrome> (
                                     bindMaterialAs = "weakerThanDescendants"
                                 )
+                                custom bool remix_category:alpha_blend_to_cutout = 1
                             }
 
                             over "ACURA_rearGroup02_Geo_ACURA_rearGroup02_Plastic_black" (
@@ -764,6 +788,7 @@ over "RootNode"
                                 rel material:binding = </Looks/Plastic_Black_Glossy> (
                                     bindMaterialAs = "weakerThanDescendants"
                                 )
+                                custom bool remix_category:alpha_blend_to_cutout = 1
                             }
 
                             over "ACURA_rearGroup02_Geo_ACURA_rearGroup02_Glass_colorles" (
@@ -773,6 +798,7 @@ over "RootNode"
                                 rel material:binding = </Looks/Glass_Clear> (
                                     bindMaterialAs = "weakerThanDescendants"
                                 )
+                                custom bool remix_category:alpha_blend_to_cutout = 1
                             }
 
                             over "ACURA_rearGroup02_Geo_ACURA_rearGroup02_Metal" (
@@ -782,6 +808,7 @@ over "RootNode"
                                 rel material:binding = </Looks/Chrome_Rough> (
                                     bindMaterialAs = "weakerThanDescendants"
                                 )
+                                custom bool remix_category:alpha_blend_to_cutout = 1
                             }
 
                             over "ACURA_rearGroup02_Geo_ACURA_rearGroup02_Glass_red_normalType04" (
@@ -791,6 +818,7 @@ over "RootNode"
                                 rel material:binding = </Looks/Glass_Red_Normal_Type_04> (
                                     bindMaterialAs = "weakerThanDescendants"
                                 )
+                                custom bool remix_category:alpha_blend_to_cutout = 1
                             }
                         }
                     }
